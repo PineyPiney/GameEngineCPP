@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main\RenderingApi.cpp" />
+    <ClCompile Include="main\resources\ResourceFactory.cpp" />
+    <ClCompile Include="main\resources\ResourcePromise.cpp" />
+    <ClCompile Include="main\resources\shaders\DataType.cpp" />
+    <ClCompile Include="main\resources\shaders\GLSLType.cpp" />
+    <ClCompile Include="main\resources\shaders\opengl\OpenglShaderParser.cpp" />
+    <ClCompile Include="main\resources\shaders\RenderShader.cpp" />
+    <ClCompile Include="main\resources\shaders\ShaderStage.cpp" />
+    <ClCompile Include="main\util\input\gamepads\GLFWGamepad.cpp" />
+    <ClCompile Include="main\util\input\knm\GLFWKeyboardInput.cpp" />
+    <ClCompile Include="main\util\input\knm\GLFWMouseInput.cpp" />
+    <ClCompile Include="main\window\glfw\GLFWCursor.cpp" />
+    <ClCompile Include="main\util\input\knm\CursorPosition.cpp" />
+    <ClCompile Include="main\GameEngine.cpp" />
+    <ClCompile Include="main\GameLogic.cpp" />
+    <ClCompile Include="main\glad.c" />
+    <ClCompile Include="main\objects\components\Component.cpp" />
+    <ClCompile Include="main\objects\components\ComponentField.cpp" />
+    <ClCompile Include="main\objects\components\rendering\ShaderRenderedComponent.cpp" />
+    <ClCompile Include="main\objects\components\TransformComponent.cpp" />
+    <ClCompile Include="main\objects\GameObject.cpp" />
+    <ClCompile Include="main\objects\menu_items\MenuItem.cpp" />
+    <ClCompile Include="main\objects\ObjectCollection.cpp" />
+    <ClCompile Include="main\objects\transforms\Transform.cpp" />
+    <ClCompile Include="main\objects\util\shapes\IndicesShape.cpp" />
+    <ClCompile Include="main\objects\util\shapes\SquareShape.cpp" />
+    <ClCompile Include="main\objects\util\shapes\VertexShape.cpp" />
+    <ClCompile Include="main\rendering\BufferedGameRenderer.cpp" />
+    <ClCompile Include="main\rendering\cameras\Camera.cpp" />
+    <ClCompile Include="main\rendering\cameras\OrthographicCamera.cpp" />
+    <ClCompile Include="main\rendering\cameras\PerspectiveCamera.cpp" />
+    <ClCompile Include="main\rendering\FrameBuffer.cpp" />
+    <ClCompile Include="main\rendering\RendererI.cpp" />
+    <ClCompile Include="main\resources\AbstractResourceLoader.cpp" />
+    <ClCompile Include="main\resources\DeletableResourcesLoader.cpp" />
+    <ClCompile Include="main\resources\FileResourcesLoader.cpp" />
+    <ClCompile Include="main\GameEngineI.cpp" />
+    <ClCompile Include="main\resources\ResourcesLoader.cpp" />
+    <ClCompile Include="main\resources\shaders\opengl\OpenglShader.cpp" />
+    <ClCompile Include="main\resources\shaders\ShaderLoader.cpp" />
+    <ClCompile Include="main\resources\shaders\SubShader.cpp" />
+    <ClCompile Include="main\resources\shaders\uniforms\Uniforms.cpp" />
+    <ClCompile Include="main\Source.cpp" />
+    <ClCompile Include="main\test\Renderer.cpp" />
+    <ClCompile Include="main\test\Test.cpp" />
+    <ClCompile Include="main\test\test2D\Game2D.cpp" />
+    <ClCompile Include="main\test\TestEngine.cpp" />
+    <ClCompile Include="main\Timer.cpp" />
+    <ClCompile Include="main\util\ALFunc.cpp" />
+    <ClCompile Include="main\window\Cursor.cpp" />
+    <ClCompile Include="main\util\GameEngineLogger.cpp" />
+    <ClCompile Include="main\util\GLFunc.cpp" />
+    <ClCompile Include="main\util\input\gamepads\Gamepad.cpp" />
+    <ClCompile Include="main\util\input\gamepads\GamepadInput.cpp" />
+    <ClCompile Include="main\util\input\InputAction.cpp" />
+    <ClCompile Include="main\util\input\Inputs.cpp" />
+    <ClCompile Include="main\util\input\InputState.cpp" />
+    <ClCompile Include="main\util\input\knm\KeyboardInput.cpp" />
+    <ClCompile Include="main\util\input\knm\MouseInput.cpp" />
+    <ClCompile Include="main\util\Logger.cpp" />
+    <ClCompile Include="main\util\maths\glm__maths.cpp" />
+    <ClCompile Include="main\util\maths\maths.cpp" />
+    <ClCompile Include="main\util\maths\shapes\Rect2D.cpp" />
+    <ClCompile Include="main\util\raycasting\Ray.cpp" />
+    <ClCompile Include="main\util\ResourceKey.cpp" />
+    <ClCompile Include="main\util\SystemValues.cpp" />
+    <ClCompile Include="main\window\glfw\GLFWManager.cpp" />
+    <ClCompile Include="main\window\glfw\GLFWMonitor.cpp" />
+    <ClCompile Include="main\window\glfw\GLFWVideoMode.cpp" />
+    <ClCompile Include="main\window\glfw\GLFWWindow.cpp" />
+    <ClCompile Include="main\window\WindowedGameEngine.cpp" />
+    <ClCompile Include="main\window\WindowGameLogic.cpp" />
+    <ClCompile Include="main\window\Window.cpp" />
+    <ClCompile Include="main\window\WindowProperties.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="main\RenderingApi.h" />
+    <ClInclude Include="main\rendering\meshes\Mesh.h" />
+    <ClInclude Include="main\rendering\RenderingApi.h" />
+    <ClInclude Include="main\resources\DirectorySource.h" />
+    <ClInclude Include="main\resources\OpenglResourceFactory.h" />
+    <ClInclude Include="main\resources\ResourceFactory.h" />
+    <ClInclude Include="main\resources\ResourcePromise.h" />
+    <ClInclude Include="main\resources\shaders\DataType.h" />
+    <ClInclude Include="main\resources\shaders\GLSLCodeSegmenter.h" />
+    <ClInclude Include="main\resources\shaders\GLSLType.h" />
+    <ClInclude Include="main\resources\shaders\opengl\OpenglRenderShader.h" />
+    <ClInclude Include="main\resources\shaders\opengl\OpenglShader.h" />
+    <ClInclude Include="main\resources\shaders\opengl\OpenglShaderParser.h" />
+    <ClInclude Include="main\resources\shaders\parameters\RenderShaderParameters.h" />
+    <ClInclude Include="main\resources\shaders\RenderShader.h" />
+    <ClInclude Include="main\resources\shaders\ShaderModule.h" />
+    <ClInclude Include="main\resources\shaders\ShaderParser.h" />
+    <ClInclude Include="main\resources\shaders\ShaderStage.h" />
+    <ClInclude Include="main\resources\shaders\ShadUn.h" />
+    <ClInclude Include="main\resources\Source.h" />
+    <ClInclude Include="main\util\DeletionQueue.h" />
+    <ClInclude Include="main\util\extensions\primitive_extensions.h" />
+    <ClInclude Include="main\util\extensions\string_extensions.h" />
+    <ClInclude Include="main\util\extensions\vector_extesions.h" />
+    <ClInclude Include="main\util\GraphicsEnum.h" />
+    <ClInclude Include="main\util\input\gamepads\GLFWGamepad.h" />
+    <ClInclude Include="main\util\input\gamepads\GLFWGamepadInput.h" />
+    <ClInclude Include="main\util\input\Input.h" />
+    <ClInclude Include="main\util\input\knm\GLFWKeyboardInput.h" />
+    <ClInclude Include="main\util\input\knm\GLFWMouseInput.h" />
+    <ClInclude Include="main\window\glfw\GLFWCursor.h" />
+    <ClInclude Include="main\util\input\knm\CursorPosition.h" />
+    <ClInclude Include="main\GameEngine.h" />
+    <ClInclude Include="main\GameEngineI.h" />
+    <ClInclude Include="main\GameLogic.h" />
+    <ClInclude Include="main\GameLogicI.h" />
+    <ClInclude Include="main\objects\components\rendering\ColourRendererComponent.h" />
+    <ClInclude Include="main\objects\components\Component.h" />
+    <ClInclude Include="main\objects\components\ComponentField.h" />
+    <ClInclude Include="main\objects\components\ComponentI.h" />
+    <ClInclude Include="main\objects\components\rendering\RenderedComponent.h" />
+    <ClInclude Include="main\objects\components\rendering\ShaderRenderedComponent.h" />
+    <ClInclude Include="main\objects\components\TransformComponent.h" />
+    <ClInclude Include="main\objects\Deletable.h" />
+    <ClInclude Include="main\objects\GameObject.h" />
+    <ClInclude Include="main\objects\Initialisable.h" />
+    <ClInclude Include="main\objects\menu_items\MenuItem.h" />
+    <ClInclude Include="main\objects\ObjectCollection.h" />
+    <ClInclude Include="main\objects\transforms\Transform.h" />
+    <ClInclude Include="main\objects\util\shapes\IndicesShape.h" />
+    <ClInclude Include="main\objects\util\shapes\SquareShape.h" />
+    <ClInclude Include="main\objects\util\shapes\VertexShape.h" />
+    <ClInclude Include="main\rendering\BufferedGameRenderer.h" />
+    <ClInclude Include="main\rendering\cameras\Camera.h" />
+    <ClInclude Include="main\rendering\cameras\CameraI.h" />
+    <ClInclude Include="main\rendering\cameras\OrthographicCamera.h" />
+    <ClInclude Include="main\rendering\cameras\PerspectiveCamera.h" />
+    <ClInclude Include="main\rendering\FrameBuffer.h" />
+    <ClInclude Include="main\rendering\RendererI.h" />
+    <ClInclude Include="main\rendering\WindowRendererI.h" />
+    <ClInclude Include="main\resources\AbstractResourceLoader.h" />
+    <ClInclude Include="main\resources\DeletableResourcesLoader.h" />
+    <ClInclude Include="main\resources\FileResourcesLoader.h" />
+    <ClInclude Include="main\resources\Resource.h" />
+    <ClInclude Include="main\resources\ResourcesLoader.h" />
+    <ClInclude Include="main\resources\shaders\Shader.h" />
+    <ClInclude Include="main\resources\shaders\ShaderLoader.h" />
+    <ClInclude Include="main\resources\shaders\SubShader.h" />
+    <ClInclude Include="main\resources\shaders\uniforms\Mat4Uniform.h" />
+    <ClInclude Include="main\resources\shaders\uniforms\Uniform.h" />
+    <ClInclude Include="main\resources\shaders\uniforms\UniformInclude.h" />
+    <ClInclude Include="main\resources\shaders\uniforms\Uniforms.h" />
+    <ClInclude Include="main\resources\shaders\uniforms\Vec4Uniform.h" />
+    <ClInclude Include="main\test\Renderer.h" />
+    <ClInclude Include="main\test\Test.h" />
+    <ClInclude Include="main\test\test2D\Game2D.h" />
+    <ClInclude Include="main\test\TestEngine.h" />
+    <ClInclude Include="main\Timer.h" />
+    <ClInclude Include="main\util\ALFunc.h" />
+    <ClInclude Include="main\window\Cursor.h" />
+    <ClInclude Include="main\util\GameEngineLogger.h" />
+    <ClInclude Include="main\util\GLFunc.h" />
+    <ClInclude Include="main\util\input\ControlType.h" />
+    <ClInclude Include="main\util\input\gamepads\Gamepad.h" />
+    <ClInclude Include="main\util\input\gamepads\GamepadInput.h" />
+    <ClInclude Include="main\util\input\InputAction.h" />
+    <ClInclude Include="main\util\input\Inputs.h" />
+    <ClInclude Include="main\util\input\InputState.h" />
+    <ClInclude Include="main\util\input\knm\KeyboardInput.h" />
+    <ClInclude Include="main\util\input\knm\MouseInput.h" />
+    <ClInclude Include="main\util\Logger.h" />
+    <ClInclude Include="main\util\maths\maths.h" />
+    <ClInclude Include="main\util\maths\glm_maths.h" />
+    <ClInclude Include="main\util\maths\shapes\Rect2D.h" />
+    <ClInclude Include="main\util\maths\shapes\Shape.h" />
+    <ClInclude Include="main\util\RandomHelper.h" />
+    <ClInclude Include="main\util\raycasting\Ray.h" />
+    <ClInclude Include="main\util\ResourceKey.h" />
+    <ClInclude Include="main\util\SystemValues.h" />
+    <ClInclude Include="main\window\CursorMode.h" />
+    <ClInclude Include="main\window\glfw\GLFWManager.h" />
+    <ClInclude Include="main\window\glfw\GLFWMonitor.h" />
+    <ClInclude Include="main\window\glfw\GLFWVideoMode.h" />
+    <ClInclude Include="main\window\SystemCursor.h" />
+    <ClInclude Include="main\window\Monitor.h" />
+    <ClInclude Include="main\window\glfw\GLFWWindow.h" />
+    <ClInclude Include="main\window\VideoMode.h" />
+    <ClInclude Include="main\window\WindowApi.h" />
+    <ClInclude Include="main\window\WindowedGameEngine.h" />
+    <ClInclude Include="main\window\WindowedGameEngineI.h" />
+    <ClInclude Include="main\window\WindowGameLogic.h" />
+    <ClInclude Include="main\window\Window.h" />
+    <ClInclude Include="main\window\WindowProperties.h" />
+    <ClInclude Include="main\resources\shaders\opengl\OpenglShaderModule.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="resources\shaders\fragment\frame_buffer.fs" />
+    <None Include="resources\shaders\vertex\frame_buffer.vs" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{17df9ae1-589a-4fe8-a5d5-3a5a3d1d4cea}</ProjectGuid>
+    <RootNamespace>GameEngine</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>C:\Users\james\source\repos\include;;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\Users\james\source\repos\lib;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.19041.0\um\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>C:\Users\james\source\repos\include;C:\VulkanSDK\1.3.296.0\Include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\Users\james\source\repos\lib;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.19041.0\um\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
+      <AdditionalDependencies>glfw3.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;GLFW_INCLUDE_NONE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\Users\james\source\repos\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
+      <AdditionalDependencies>glfw3.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

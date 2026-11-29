@@ -1,0 +1,36 @@
+#pragma once
+
+#include "Rect3D.h"
+
+class Rect3D(val origin: Vec3, val side1: Vec3, val side2: Vec3): Shape() {
+
+    constructor(origin: Vec2, size: Vec2): this(Vec3(origin, 0), Vec3(size.x, 0, 0), Vec3(0, size.y, 0))
+    constructor(origin: Vec2, size: Vec2, angle: Float): this(Vec3(origin, 0), Vec3(size.x * cos(angle), size.y * sin(angle), 0), Vec3(size.x * sin(angle), size.y * cos(angle), 0))
+
+    val normal = (side1 cross side2).normalizeAssign()
+
+    override infix fun containsPoint(point: Vec3): Boolean{
+
+        // https://stackoverflow.com/a/8862483
+
+        // P0P is the vector from the origin on the plane to the intersection
+        val P0P = point - this.origin
+
+        // That vector is then projected onto the sides of the rect, if those projections are shorter than both sides
+        // then the point is inside the rect
+        val q1 = P0P projectOn side1
+        val q2 = P0P projectOn side2
+
+        // For both projections check that the projection is a shorter version of the rectangle side
+        val q1b = ((q1.x != 0f && side1.x / q1.x >= 1) || side1.x == 0f) && ((q1.y != 0f && side1.y / q1.y >= 1) || side1.y == 0f) && ((q1.z != 0f && side1.z / q1.z >= 1) || side1.z == 0f)
+        val q2b = ((q2.x != 0f && side2.x / q2.x >= 1) || side2.x == 0f) && ((q2.y != 0f && side2.y / q2.y >= 1) || side2.y == 0f) && ((q2.z != 0f && side2.z / q2.z >= 1) || side2.z == 0f)
+
+        return q1b && q2b
+    }
+
+    override fun intersectedBy(ray: Ray): Array<Vec3> {
+        val intersection = Plane(origin, normal).intersectedBy(ray).getOrNull(0) ?: return arrayOf()
+        return if(containsPoint(intersection)) arrayOf(intersection)
+        else arrayOf()
+    }
+}

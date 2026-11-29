@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.32112.339
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameEngine", "GameEngine\GameEngine.vcxproj", "{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Game2D|x64 = Game2D|x64
+		Game2D|x86 = Game2D|x86
+		Game3D|x64 = Game3D|x64
+		Game3D|x86 = Game3D|x86
+		GameVR|x64 = GameVR|x64
+		GameVR|x86 = GameVR|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Debug|x64.ActiveCfg = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Debug|x64.Build.0 = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Debug|x86.ActiveCfg = Debug|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Debug|x86.Build.0 = Debug|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game2D|x64.ActiveCfg = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game2D|x64.Build.0 = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game2D|x86.ActiveCfg = Release|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game2D|x86.Build.0 = Release|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game3D|x64.ActiveCfg = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game3D|x64.Build.0 = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game3D|x86.ActiveCfg = Release|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Game3D|x86.Build.0 = Release|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.GameVR|x64.ActiveCfg = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.GameVR|x64.Build.0 = Debug|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.GameVR|x86.ActiveCfg = Release|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.GameVR|x86.Build.0 = Release|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Release|x64.ActiveCfg = Release|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Release|x64.Build.0 = Release|x64
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Release|x86.ActiveCfg = Release|Win32
+		{17DF9AE1-589A-4FE8-A5D5-3A5A3D1D4CEA}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {240746BB-6BDE-4F40-9D19-2841BD8CD2A5}
+	EndGlobalSection
+EndGlobal

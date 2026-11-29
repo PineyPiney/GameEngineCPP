@@ -1,0 +1,38 @@
+#pragma once
+
+#include <GLFW/glfw3.h>
+
+static int glfwSystemCursors[11] = {
+	GLFW_ARROW_CURSOR,
+	GLFW_IBEAM_CURSOR,
+	GLFW_ARROW_CURSOR,
+	GLFW_CROSSHAIR_CURSOR,
+	GLFW_POINTING_HAND_CURSOR,
+	GLFW_RESIZE_EW_CURSOR,
+	GLFW_RESIZE_NS_CURSOR,
+	GLFW_RESIZE_NWSE_CURSOR,
+	GLFW_RESIZE_NESW_CURSOR,
+	GLFW_RESIZE_ALL_CURSOR,
+	GLFW_NOT_ALLOWED_CURSOR,
+};
+
+namespace pge {
+	enum SystemCursor {
+		DEFAULT,
+		IBEAM,
+		WAIT,
+		CROSSHAIR,
+		POINTING_HAND,
+		RESIZE_EW,
+		RESIZE_NS,
+		RESIZE_NWSE,
+		RESIZE_NESW,
+		RESIZE_ALL,
+		NOT_ALLOWED
+	};
+
+
+	static int getGLFW(SystemCursor& value) {
+		return glfwSystemCursors[value];
+	}
+}
