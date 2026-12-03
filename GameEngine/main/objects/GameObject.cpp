@@ -6,7 +6,7 @@
 #include "ObjectCollection.h"
 #include "../util/maths/shapes/Rect2D.h"
 
-pge::GameObject::GameObject(std::string name) : name(name) {
+pge::GameObject::GameObject(const std::string& name) : name(name) {
 
 }
 
@@ -20,10 +20,6 @@ void pge::GameObject::addTo(pge::ObjectCollection* objects) {
 
 void pge::GameObject::removeFrom(ObjectCollection* objects) {
     //objects.gameItems.erase(*this);
-}
-
-pge::TransformComponent* pge::GameObject::getTransformComponent() const {
-    return getComponent<TransformComponent>();
 }
 
 pge::Transform& pge::GameObject::getTransform() const {
@@ -53,7 +49,9 @@ int pge::GameObject::getLayer() const {
     return layer;
 }
 void pge::GameObject::setLayer(const int l) {
-    layer = l;
+    if (l != layer && objects) {
+        objects->operator[](layer);
+    }
 }
 
 const glm::mat4& pge::GameObject::getWorldModel() const {
@@ -65,41 +63,41 @@ void pge::GameObject::addComponent(ComponentI* component) {
     components.push_back(component);
 }
 
-void pge::GameObject::addChild(GameObject child) {
+void pge::GameObject::addChild(GameObject* child) {
     children.push_back(child);
-    child.parent = this;
+    child->parent = this;
 }
-void pge::GameObject::addAndInitChild(GameObject child) {
+void pge::GameObject::addAndInitChild(GameObject* child) {
     children.push_back(child);
-    child.parent = this;
-    child.init();
+    child->parent = this;
+    child->init();
 }
-void pge::GameObject::addChildren(std::list<GameObject> children) {
-    for (auto& c : children) {
-        this->children.push_back(c);
-        c.parent = this;
+void pge::GameObject::addChildren(std::list<GameObject*> children) {
+    for (auto c : children) {
+        children.push_back(c);
+        c->parent = this;
     }
 }
-void pge::GameObject::removeChild(GameObject child) {
+void pge::GameObject::removeChild(GameObject* child) {
     children.remove(child);
-    child.parent = NULL;
+    child->parent = NULL;
 }
-void pge::GameObject::removeAndDeleteChild(GameObject child) {
+void pge::GameObject::removeAndDeleteChild(GameObject* child) {
     children.remove(child);
-    child.parent = NULL;
-    child.del();
+    child->parent = NULL;
+    child->del();
 }
-void pge::GameObject::removeChildren(std::list<GameObject> children) {
-    for (auto& c : children) {
-        this->children.remove(c);
-        c.parent = NULL;
+void pge::GameObject::removeChildren(std::list<GameObject*> children) {
+    for (auto c : children) {
+        children.remove(c);
+        c->parent = NULL;
     }
 }
 
 
-pge::GameObject* pge::GameObject::getChild(std::string name) const {
-    for (auto& c : children) {
-        if (c.name == name) {
+pge::GameObject* pge::GameObject::getChild(const std::string& name) const {
+    for (auto c : children) {
+        if (c->name == name) {
             return (GameObject*) &c;
         }
     }
@@ -115,7 +113,7 @@ bool pge::GameObject::hasComponent() const {
     return false;
 }
 
-pge::Component* pge::GameObject::getComponent(std::string id) const {
+pge::Component* pge::GameObject::getComponent(const std::string& id) const {
     auto stream = std::stringstream(id);
     std::string part;
     std::vector<std::string> parts = {};
@@ -128,12 +126,12 @@ pge::Component* pge::GameObject::getComponent(std::string id) const {
         return (find == components.end()) ? NULL : (Component*)  &(*find);
     }
     else {
-        auto child = std::find_if(children.begin(), children.end(), [first](GameObject c) { return c.name == first; });
+        auto child = std::find_if(children.begin(), children.end(), [first](const GameObject* c) { return c->name == first; });
         if (child == children.end()) {
             return NULL;
         }
         else {
-            return (*child).getComponent(id.substr(first.size() + 1));
+            return (*child)->getComponent(id.substr(first.size() + 1));
         }
     }
 }
@@ -159,11 +157,11 @@ pge::Shape* pge::GameObject::getShape() const {
     return new Rect2D(glm::vec2(), glm::vec2(1.0f));
 }
 
-std::list<pge::GameObject*> pge::GameObject::getLineage() const {
-    auto o = parent;
-    if(!parent) return {};
+std::vector<pge::GameObject*> pge::GameObject::getLineage() const {
+    GameObject* o = parent;
+    if(!o) return {};
 
-    std::list<GameObject*> set = { o };
+    std::vector<GameObject*> set = { o };
     while (true) {
         o = o->parent;
         if (!o) return set;
@@ -171,18 +169,23 @@ std::list<pge::GameObject*> pge::GameObject::getLineage() const {
     }
 }
 
-std::list<pge::GameObject*> pge::GameObject::allDescendants(std::list<GameObject*> list) const {
-    list.push_back((GameObject*)this);
-    for (auto& c : children) c.allDescendants(list);
-    return list;
+void pge::GameObject::allDescendants(std::list<GameObject*>& list) {
+    list.push_back(this);
+    for (auto& c : children) c->allDescendants(list);
 }
             
-std::list<pge::GameObject*> pge::GameObject::allActiveDescendants(std::list<GameObject*> list) const {
+void pge::GameObject::allActiveDescendants(std::list<GameObject*>& list) {
     if(active) {
-        list.push_back((GameObject*)this);
-        for (auto& c : children) c.allDescendants(list);
+        list.push_back(this);
+        for (auto& c : children) c->allActiveDescendants(list);
     }
-    return list;
+}
+
+void pge::GameObject::catchRenderingComponents(std::vector<GameObject*>& set) {
+    if (active) {
+        set.push_back(this);
+        if (throwKidsAtRenderer) for (auto c : children) c->catchRenderingComponents(set);
+    }
 }
 
 bool pge::GameObject::operator==(const GameObject& other) const {

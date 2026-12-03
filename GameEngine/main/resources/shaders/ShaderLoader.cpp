@@ -8,43 +8,6 @@
 #include "../../util/GameEngineLogger.h"
 #include "../ResourcesLoader.h"
 
-void pge::ShaderLoader::loadShaders(std::set<std::string>& streams, ResourcesLoader* loader) {
-
-
-	for (const std::string &fileName : streams) {
-
-		std::optional<std::ifstream> stream = loader->getStream(fileName);
-		if (!stream) continue;
-
-		auto nmstr = std::string(fileName);
-		
-		int i = (int) nmstr.find_last_of(".");
-		if (i <= 0) continue;
-		auto suf = nmstr.substr(static_cast<std::basic_string<char, std::char_traits<char>, std::allocator<char>>::size_type>(i) + 1);
-
-		int type = 0;
-		if (suf == "vs") type = GL_VERTEX_SHADER;
-		else if (suf == "fs") type = GL_FRAGMENT_SHADER;
-		else if (suf == "gs") type = GL_GEOMETRY_SHADER;
-
-		std::string code;
-
-		try {
-			std::stringstream sstream;
-			auto buf = stream->rdbuf();
-			sstream << buf;
-			stream->close();
-			code = sstream.str();
-		}
-		catch (std::ifstream::failure e) {
-			GameEngineLogger::warn("Failed to load shader " + fileName);
-		}
-
-		size_t prefix = loader->shaderLocation.length();
-		loadShader(nmstr.substr(prefix, nmstr.length() - (prefix + 3)).c_str(), code, type);
-	}
-}
-
 void pge::ShaderLoader::loadShaderModule(const std::string& fileName, std::istream& stream, ResourcesLoader* loader) {
 	int i = pgeutil::lastIndexOf(fileName, '.');
 	if (i == -1) return;

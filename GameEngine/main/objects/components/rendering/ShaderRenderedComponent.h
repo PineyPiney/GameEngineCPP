@@ -6,7 +6,7 @@
 #include "../../../rendering/meshes/Mesh.h"
 #include "../../../resources/shaders/RenderShader.h"
 #include "../../../resources/shaders/ShadUn.h"
-#include "../../../rendering/RendererI.h"
+#include "../../../rendering/Renderer.h"
 
 namespace pge {
 	class ShaderRenderedComponent : public RenderedComponent {

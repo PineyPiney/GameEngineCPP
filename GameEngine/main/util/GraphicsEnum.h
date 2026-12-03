@@ -2,7 +2,7 @@
 
 namespace pge {
 	class GraphicsEnum {
-	protected:
+	public:
 		virtual int getOpengl() const = 0;
 		virtual int getVulkan() const = 0;
 	};

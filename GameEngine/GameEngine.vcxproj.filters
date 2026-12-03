@@ -69,13 +69,10 @@
     <ClCompile Include="main\rendering\cameras\PerspectiveCamera.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main\rendering\BufferedGameRenderer.cpp">
+    <ClCompile Include="main\rendering\DefaultWindowGameRenderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main\rendering\FrameBuffer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main\rendering\RendererI.cpp">
+    <ClCompile Include="main\rendering\Framebuffer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\GameEngine.cpp">
@@ -87,9 +84,6 @@
     <ClCompile Include="main\Timer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main\test\Renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="main\test\Test.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -97,9 +91,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\resources\AbstractResourceLoader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main\resources\FileResourcesLoader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\resources\ResourcesLoader.cpp">
@@ -114,9 +105,6 @@
     <ClCompile Include="main\resources\shaders\SubShader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main\resources\shaders\uniforms\Uniforms.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="main\resources\DeletableResourcesLoader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -124,12 +112,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\util\SystemValues.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main\objects\util\shapes\IndicesShape.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main\objects\util\shapes\VertexShape.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\util\input\gamepads\Gamepad.cpp">
@@ -171,13 +153,7 @@
     <ClCompile Include="main\objects\components\TransformComponent.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main\objects\menu_items\MenuItem.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="main\objects\components\ComponentField.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main\objects\util\shapes\SquareShape.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\util\maths\shapes\Rect2D.cpp">
@@ -213,7 +189,7 @@
     <ClCompile Include="main\util\input\gamepads\GLFWGamepad.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main\RenderingApi.cpp">
+    <ClCompile Include="main\GraphicsApi.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\resources\ResourceFactory.cpp">
@@ -235,6 +211,27 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\resources\ResourcePromise.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\rendering\meshes\VertexAttribute.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\textures\TextureFormat.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\textures\ChannelFormat.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\rendering\meshes\Mesh.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\shaders\uniforms\Uniforms.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\rendering\GameRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\shaders\parameters\InputTopology.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -299,13 +296,13 @@
     <ClInclude Include="main\rendering\cameras\PerspectiveCamera.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\rendering\BufferedGameRenderer.h">
+    <ClInclude Include="main\rendering\DefaultWindowGameRenderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\rendering\FrameBuffer.h">
+    <ClInclude Include="main\rendering\Framebuffer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\rendering\RendererI.h">
+    <ClInclude Include="main\rendering\Renderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\rendering\WindowRendererI.h">
@@ -335,16 +332,10 @@
     <ClInclude Include="main\test\TestEngine.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\test\Renderer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="main\resources\AbstractResourceLoader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\resources\DeletableResourcesLoader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\resources\FileResourcesLoader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\resources\Resource.h">
@@ -365,19 +356,7 @@
     <ClInclude Include="main\util\maths\glm_maths.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\resources\shaders\uniforms\Uniforms.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\resources\shaders\uniforms\Uniform.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="main\test\Test.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\objects\util\shapes\IndicesShape.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\objects\util\shapes\VertexShape.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\util\input\ControlType.h">
@@ -422,13 +401,7 @@
     <ClInclude Include="main\objects\components\TransformComponent.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\objects\menu_items\MenuItem.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="main\objects\components\ComponentField.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\objects\util\shapes\SquareShape.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\util\maths\shapes\Rect2D.h">
@@ -450,15 +423,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\util\RandomHelper.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\resources\shaders\uniforms\Vec4Uniform.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\resources\shaders\uniforms\UniformInclude.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="main\resources\shaders\uniforms\Mat4Uniform.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\window\VideoMode.h">
@@ -503,7 +467,7 @@
     <ClInclude Include="main\util\input\gamepads\GLFWGamepadInput.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\RenderingApi.h">
+    <ClInclude Include="main\GraphicsApi.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\util\GraphicsEnum.h">
@@ -551,7 +515,7 @@
     <ClInclude Include="main\resources\shaders\opengl\OpenglShaderParser.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="main\rendering\RenderingApi.h">
+    <ClInclude Include="main\rendering\RenderingManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\rendering\meshes\Mesh.h">
@@ -579,6 +543,78 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="main\resources\ResourcePromise.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\opengl\OpenglRenderingManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\meshes\VertexAttribute.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\meshes\VertexBuffer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\OpenglGraphics.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\meshes\opengl\OpenglVertexBuffer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\TextureFormat.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\ChannelFormat.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\meshes\opengl\OpenglMesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\meshes\opengl\OpenglIndexedMesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\uniforms\Vec4Uniform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\uniforms\Uniforms.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\uniforms\Uniform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\uniforms\UniformInclude.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\uniforms\Mat4Uniform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\Viewport.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\GameRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\objects\ObjectCollectionLayer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\WindowRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\PresentingManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\opengl\OpenglPresentingManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\parameters\InputTopology.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\opengl\OpenglFramebuffer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\opengl\opengl_rendering.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\meshes\opengl\OpenglArrayMesh.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

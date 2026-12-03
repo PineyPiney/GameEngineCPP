@@ -8,11 +8,16 @@ namespace pge {
 
     template<typename R>
     class WindowedGameEngine : public GameEngine<R>, public WindowedGameEngineI {
+
+    private:
+        GraphicsApi* graphics;
+
     public:
 
-        WindowedGameEngine(ResourcesLoader& resourcesLoader);
+        WindowedGameEngine(GraphicsApi* graphics, ResourcesLoader resourcesLoader) : GameEngine<R>(resourcesLoader), graphics(graphics) {}
 
         virtual void init() override;
+        GraphicsApi* getGraphicsApi() override { return graphics; }
         virtual void gameLoop() override;
         virtual void setInputCallbacks() override;
         virtual void update(float interval) override;
@@ -21,20 +26,16 @@ namespace pge {
         virtual bool shouldRun() override;
         virtual void cleanUp() override;
 
-        static void framebufferCallback(Window* window);
+        static void FramebufferCallback(Window* window);
     };
 
     template<typename R>
-    pge::WindowedGameEngine<R>::WindowedGameEngine(pge::ResourcesLoader& loader) : GameEngine<R>(loader) {
-
-    }
-
-    template<typename R>
     void pge::WindowedGameEngine<R>::init() {
+        graphics->init();
         GameEngine<R>::init();
 
         this->getActiveScreen().open();
-        getWindow()->setFrameBufferResizeCallback(framebufferCallback);
+        getWindow()->setFramebufferResizeCallback(FramebufferCallback);
 
         setInputCallbacks();
     }
@@ -87,7 +88,7 @@ namespace pge {
     }
 
     template<typename R>
-    void pge::WindowedGameEngine<R>::framebufferCallback(Window* window) {
+    void pge::WindowedGameEngine<R>::FramebufferCallback(Window* window) {
         ((WindowGameLogic<R>&) ((GameEngineI<R>*)window->associatedGameEngine)->getActiveScreen()).updateAspectRatio(window);
     }
 }

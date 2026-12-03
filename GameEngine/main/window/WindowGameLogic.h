@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../GameLogic.h"
-#include "../rendering/WindowRendererI.h"
+#include "../rendering/WindowRenderer.h"
 #include "../util/input/InputState.h"
 #include "WindowedGameEngineI.h"
 
@@ -34,7 +34,7 @@ namespace pge {
 
         WindowedGameEngineI* getWindowEngine();
         Window* getWindow();
-        WindowRendererI& getWindowRenderer();
+        WindowRenderer& getWindowRenderer();
     };
 
     template<typename R>

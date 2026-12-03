@@ -1,12 +1,15 @@
 #pragma once
 
+
 #include "shaders/RenderShader.h"
-#include "shaders/ShaderModule.h"
-#include "shaders/ShaderStage.h"
+
+#include "../rendering/meshes/VertexBuffer.h"
+#include "../util/ResourceKey.h"
 
 namespace pge {
 
 	class ResourcesLoader;
+	class Mesh;
 
 	class ResourceFactory {
 		
@@ -17,6 +20,9 @@ namespace pge {
 
 		virtual void updateShaderModule(ShaderModule* module, const std::string& code) = 0;
 		virtual void updateRenderShader(RenderShader* shader) { shader->reload(); }
+
+		virtual Mesh* createArrayMesh(const std::string& name, const std::vector<VertexBufferData>& buffers) = 0;
+		virtual Mesh* createIndexedMesh(const std::string& name, const std::vector<VertexBufferData>& buffers, const void* indices, int numIndices) = 0;
 
 		static ResourceFactory* getInstance();
 	};

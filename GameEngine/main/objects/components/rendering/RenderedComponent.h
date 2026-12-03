@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../Component.h"
-#include "../../../rendering/RendererI.h"
+#include "../../../rendering/Renderer.h"
 #include "../../../rendering/meshes/Mesh.h"
 
 namespace pge {
@@ -14,7 +14,7 @@ namespace pge {
 
         virtual std::vector<Mesh*> getMeshes() const = 0;
 
-        virtual void render(RendererI* renderer, double tickDelta) = 0;
+        virtual void render(Renderer* renderer, double tickDelta) = 0;
 
     };
 }

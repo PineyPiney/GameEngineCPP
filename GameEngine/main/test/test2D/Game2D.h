@@ -4,7 +4,7 @@
 
 #include <GLFW/glfw3.h>
 
-#include "../Renderer.h"
+#include "../../rendering/DefaultWindowGameRenderer.h"
 
 //#include "../../GameEngine/GameEngine/objects/game_objects/objects_2D/AnimatedObject2D.h"
 //#include "../../GameEngine/GameEngine/objects/game_objects/objects_2D/ColourSquare.h"
@@ -29,7 +29,9 @@
 
 namespace pge {
 
-	class Game2D : public WindowGameLogic<Renderer> {
+	using Game2DRenderer = DefaultWindowGameRenderer;
+
+	class Game2D : public WindowGameLogic<Game2DRenderer> {
 	public:
 		Game2D(WindowedGameEngineI* gameEngine);
 

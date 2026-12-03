@@ -45,7 +45,9 @@ std::list<pge::Field> pge::TransformComponent::getFields() {
 }
 
 void pge::TransformComponent::dirtyWorldModel() {
-    for (auto obj : getParent().allDescendants()) obj->transformComponent->worldModelDirty = true;
+    std::list<GameObject*> descendants;
+    getParent().allDescendants(descendants);
+    for (auto obj : descendants) obj->getTransformComponent()->worldModelDirty = true;
 }
 
 /*

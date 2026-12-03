@@ -1,9 +1,9 @@
 #pragma once
 
 #include "RenderShader.h"
-#include "../ResourcesLoader.h"
+#include "../ResourceFactory.h"
 
-void pge::RenderShader::initDefaultShader(ResourcesLoader& loader) {
+void pge::RenderShader::initDefaultShader(ResourceFactory* factory) {
 	std::string vS = "#version 330 core\n"
 		"layout (location = 0) in vec2 aPos;\n"
 		"\n"
@@ -18,10 +18,10 @@ void pge::RenderShader::initDefaultShader(ResourcesLoader& loader) {
 		"\tFragColour = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
 		"}";
 
-	ShaderModule* vertex = loader.factory->createShaderModule("missing_vertex", ShaderStage::VERTEX);
-	loader.factory->updateShaderModule(vertex, vS);
-	ShaderModule* fragment = loader.factory->createShaderModule("missing_fragment", ShaderStage::FRAGMENT);
-	loader.factory->updateShaderModule(fragment, fS);
-	missing = loader.factory->createRenderShader(ResourceKey("missing"), vertex, fragment, {}, RenderShaderParameters());
+	ShaderModule* vertex = factory->createShaderModule("missing_vertex", ShaderStage::VERTEX);
+	factory->updateShaderModule(vertex, vS);
+	ShaderModule* fragment = factory->createShaderModule("missing_fragment", ShaderStage::FRAGMENT);
+	factory->updateShaderModule(fragment, fS);
+	missing = factory->createRenderShader(ResourceKey("missing"), vertex, fragment, {}, RenderShaderParameters());
 	// TODO("Push to DeletionQueue")
 }

@@ -22,8 +22,6 @@ namespace pge {
 
         virtual Ray getRay(glm::vec2* point) const override;
 
-        virtual void updateCameraVectors() override;
-
     private:
         float FOV;
         void setFOV(float fov);

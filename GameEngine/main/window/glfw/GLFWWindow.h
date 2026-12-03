@@ -109,7 +109,7 @@ namespace pge {
         void setupCallbacks();
         virtual void setMoveCallback(WindowCallback callback) override;
         virtual void setResizeCallback(WindowCallback callback) override;
-        virtual void setFrameBufferResizeCallback(WindowCallback callback) override;
+        virtual void setFramebufferResizeCallback(WindowCallback callback) override;
         virtual void setFocusCallback(WindowCallback callback) override;
         virtual void setMinimiseCallback(WindowCallback callback) override;
         virtual void setMaximiseCallback(WindowCallback callback) override;
@@ -137,7 +137,6 @@ namespace pge {
         static pge::GLFWWindow* get(GLFWwindow* handle);
 
     protected:
-        virtual void configureGL();
         virtual void configureAL();
 
     private:
@@ -147,7 +146,7 @@ namespace pge {
 
         WindowCallback moveCallback = [](Window* _){};
         WindowCallback resizeCallback = [](Window* _) {};
-        WindowCallback frameBufferResizeCallback = [](Window* _) {};
+        WindowCallback FramebufferResizeCallback = [](Window* _) {};
         //WindowCallback closeCallback = {};
         //WindowCallback refreshCallback = {};
         WindowCallback focusCallback = [](Window* _) {};

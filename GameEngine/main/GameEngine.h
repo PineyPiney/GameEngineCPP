@@ -16,16 +16,22 @@ namespace pge {
 		double accumulator;
 
 		DeletionQueue deletion;
-		pge::ResourcesLoader& resourcesLoader;
+		pge::ResourcesLoader resourcesLoader;
 
 	protected:
 		float interval;
 
 	public:
 
-		GameEngine(pge::ResourcesLoader& resourcesLoader);
+		GameEngine(pge::ResourcesLoader resourcesLoader) : resourcesLoader(resourcesLoader), frameTime(1.0), accumulator(0.0), interval(1.0) {}
 
-		pge::ResourcesLoader& getResourcesLoader() const override;
+		~GameEngine() {
+
+			for (auto source : resourcesLoader.sources) delete source;
+			delete resourcesLoader.factory;
+		}
+
+		pge::ResourcesLoader& getResourcesLoader() override;
 
 		virtual void run() override;
 		virtual void loadResources() override {
@@ -48,12 +54,7 @@ namespace pge {
 
 
 	template<typename R>
-	pge::GameEngine<R>::GameEngine(pge::ResourcesLoader& resourcesLoader) : resourcesLoader(resourcesLoader), frameTime(1.0), accumulator(0.0), interval(1.0) {
-		
-	}
-
-	template<typename R>
-	pge::ResourcesLoader& pge::GameEngine<R>::getResourcesLoader() const {
+	pge::ResourcesLoader& pge::GameEngine<R>::getResourcesLoader() {
 		return resourcesLoader;
 	}
 

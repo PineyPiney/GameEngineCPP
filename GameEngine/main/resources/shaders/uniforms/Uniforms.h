@@ -5,7 +5,7 @@
 
 #include "Uniform.h"
 
-#include "../../../rendering/RendererI.h"
+#include "../../../rendering/Renderer.h"
 
 namespace pge {
 
@@ -35,11 +35,11 @@ namespace pge {
         void setFloatsUniform(const char* name, std::function<float* (int*)> getter);
 
         
-        void setVec2UniformR(const char* name, std::function<glm::vec2(RendererI)> getter);
+        void setVec2UniformR(const char* name, std::function<glm::vec2(Renderer)> getter);
 
         void setVec2Uniform(const char* name, std::function<glm::vec2()> getter);
         
-        void setVec2iUniformR(const char* name, std::function<glm::ivec2(RendererI)> getter);
+        void setVec2iUniformR(const char* name, std::function<glm::ivec2(Renderer)> getter);
 
         void setVec2iUniform(const char* name, std::function<glm::ivec2()> getter);
         
@@ -48,7 +48,7 @@ namespace pge {
         void setVec2isUniform(const char* name, std::function<glm::ivec2* (int*)> getter);
 
         
-        void setVec3UniformR(const char* name, std::function<glm::vec3(RendererI)> getter);
+        void setVec3UniformR(const char* name, std::function<glm::vec3(Renderer)> getter);
 
         void setVec3Uniform(const char* name, std::function<glm::vec3()> getter);
         
@@ -59,7 +59,7 @@ namespace pge {
         void setVec3isUniform(const char* name, std::function<glm::ivec3* (int*)> getter);
 
 
-        void setVec4UniformR(const char* name, std::function<glm::vec4(RendererI)> getter);
+        void setVec4UniformR(const char* name, std::function<glm::vec4(Renderer)> getter);
 
         */
         void setVec4Uniform(const char* name, std::function<const glm::vec4*()> getter);
@@ -73,7 +73,7 @@ namespace pge {
 
         */
 
-        void setMat4UniformR(const char* name, std::function<const glm::mat4*(RendererI*)> getter);
+        void setMat4UniformR(const char* name, std::function<const glm::mat4*(Renderer*)> getter);
 
         void setMat4Uniform(const char* name, std::function<const glm::mat4*()> getter);
         
@@ -82,7 +82,7 @@ namespace pge {
 
         void set(const char* name, std::function<const void*()> getter);
 
-        void set(const char* name, std::function<const void*(RendererI*)> getter);
+        void set(const char* name, std::function<const void*(Renderer*)> getter);
 
         template<typename U, typename E>
         void setv(const char* name, std::function<E*(int*)> getter);

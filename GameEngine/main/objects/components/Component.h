@@ -23,8 +23,8 @@ namespace pge {
 
         virtual void setValue(std::string key, std::string value) override;
 
-        template<typename F>
-        F* getField(std::string id);
+        //template<typename F>
+        //F* getField(std::string id);
 
         void copyFieldsTo(ComponentI* dst) override;
 

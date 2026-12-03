@@ -1,15 +1,15 @@
 #pragma once
 
-#include "RendererI.h"
+#include "Renderer.h"
 #include "cameras/CameraI.h"
 #include "../window/Window.h"
 //#include "../objects/ObjectCollection.h"
 
 namespace pge {
 
-    class WindowRendererI : public RendererI {
+    class WindowRenderer : public Renderer {
     public:
-        WindowRendererI(Window* window): window(window) {}
+        WindowRenderer(Window* window): window(window) {}
 
         Window* window;
 

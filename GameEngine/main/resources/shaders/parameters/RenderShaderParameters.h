@@ -1,7 +1,9 @@
 #pragma once
 
-namespace pge {
-	class RenderShaderParameters {
+#include "InputTopology.h"
 
+namespace pge {
+	struct RenderShaderParameters {
+		const InputTopology& topology = InputTopology::TRIANGLES;
 	};
 }

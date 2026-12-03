@@ -4,7 +4,7 @@
 //#include "../../util/extension_functions/PrimitiveExtensions.h"
 #include "../../util/maths/maths.h"
 
-pge::PerspectiveCamera::PerspectiveCamera(Window* window, glm::vec3 pos, glm::vec3 up, double yaw, double pitch, float fov) : Camera(window, pos, up), cameraYaw(yaw), cameraPitch(pitch) {
+pge::PerspectiveCamera::PerspectiveCamera(Window* window, glm::vec3 pos, glm::vec3 up, double yaw, double pitch, float fov) : Camera(window->getAspectRatio(), pos, up), cameraYaw(yaw), cameraPitch(pitch) {
     setFOV(fov);
 }
 
@@ -23,12 +23,12 @@ glm::vec2 pge::PerspectiveCamera::worldToScreen(glm::vec3& worldPos) const {
 }
 
 glm::mat4 pge::PerspectiveCamera::getProjection() const {
-    return glm::perspective((float)(FOV * DEG2RAD), window->getAspectRatio(), range.x, range.y);
+    return glm::perspective((float)(FOV * DEG2RAD), aspectRatio, range.x, range.y);
 }
 
 glm::vec2 pge::PerspectiveCamera::getSpan() const {
     double backgroundVerticalSpan = 2 * tan(FOV * 0.017 * 0.5);
-    double backgroundHorizontalSpan = backgroundVerticalSpan * window->getAspectRatio();
+    double backgroundHorizontalSpan = backgroundVerticalSpan * aspectRatio;
     return glm::vec2(backgroundHorizontalSpan, backgroundVerticalSpan);
 }
 
@@ -36,11 +36,6 @@ pge::Ray pge::PerspectiveCamera::getRay(glm::vec2* point) const {
     glm::vec3 worldPos = screenToWorld(*point);
     glm::vec3 dir = glm::normalize(worldPos - cameraPos);
     return Ray(cameraPos, dir);
-}
-
-void pge::PerspectiveCamera::updateCameraVectors() {
-    //eulerToVector(cameraYaw * DEG2RAD, cameraPitch * DEG2RAD, &cameraFront);
-    Camera::updateCameraVectors();
 }
 
 void pge::PerspectiveCamera::setFOV(float fov) {

@@ -32,8 +32,6 @@ namespace pge {
 
 		static ShaderLoader INSTANCE;
 
-		void loadShaders(std::set<std::string>& streams, ResourcesLoader* loader);
-
 		void loadShaderModule(const std::string& fileName, std::istream& stream, ResourcesLoader* loader);
 
 		void reloadAll() {

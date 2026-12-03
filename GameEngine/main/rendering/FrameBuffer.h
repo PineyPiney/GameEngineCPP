@@ -1,18 +1,21 @@
 #pragma once
 
+#include <string>
+
 #include "../util/GLFunc.h"
-#include "../objects/Deletable.h"
-#include "../objects/util/shapes/SquareShape.h"
+#include "../objects/Initialisable.h"
 
 namespace pge {
 
-    class FrameBuffer : public Deletable {
+    class Framebuffer : public Initialisable {
     public:
 
-        FrameBuffer();
+        Framebuffer();
+
+        void init() override {}
 
         template <typename N>
-        FrameBuffer(glm::vec<2, N, glm::defaultp> size);
+        Framebuffer(glm::vec<2, N, glm::defaultp> size);
 
         unsigned int FBO = *generatePointers(1, glGenFramebuffers);
         unsigned int TCB = *generatePointers(1, glGenTextures);
@@ -34,8 +37,6 @@ namespace pge {
 
         virtual void bind() const;
 
-        virtual void draw(VertexShape& shape = SquareShape::getScreenSquareShape());
-
         int savePNG(std::string file) const;
 
         void* getData(void* pixels = NULL) const;
@@ -45,7 +46,7 @@ namespace pge {
         int parameter(int param) const;
 
         /**
-            * Unbind framebuffers, so that things are now drawn onto the screen
+            * Unbind Framebuffers, so that things are now drawn onto the screen
         */
         static void unbind();
 

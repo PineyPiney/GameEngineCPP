@@ -8,12 +8,12 @@ void pge::Component::setValue(std::string key, std::string value) {
     if (field != fields.end()) ((Field&)*field).set(this, value);
 }
 
-template<typename F>
-F* pge::Component::getField(std::string id) {
-    auto fields = getFields();
-    auto field = std::find_if(fields.begin(), fields.end(), [id](Field f) { return f.id == id; });
-    return field == fields.end() ? NULL : dynamic_cast<F>(&*field);
-}
+//template<typename F>
+//F* pge::Component::getField(std::string id) {
+//    auto fields = getFields();
+//    auto field = std::find_if(fields.begin(), fields.end(), [id](Field f) { return f.id == id; });
+//    return field == fields.end() ? NULL : dynamic_cast<F*>(&*field);
+//}
 
 void pge::Component::copyFieldsTo(ComponentI* dst) {
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "objects/ObjectCollection.h"
-#include "rendering/RendererI.h"
+#include "rendering/Renderer.h"
 #include "rendering/cameras/CameraI.h"
 #include "util/input/Inputs.h"
 
@@ -41,4 +41,4 @@ namespace pge {
     GameLogicI<R>::GameLogicI(GameEngineI<R>* gameEngine, R renderer) : gameEngine(gameEngine), renderer(renderer) {}
 }
 
-typedef pge::GameLogicI<pge::RendererI> game;
+typedef pge::GameLogicI<pge::Renderer> game;

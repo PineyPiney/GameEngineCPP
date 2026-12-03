@@ -6,6 +6,6 @@
 
 
 template<typename R>
-pge::WindowRendererI& pge::WindowGameLogic<R>::getWindowRenderer() {
-    return (pge::WindowRendererI&) this->renderer;
+pge::WindowRenderer& pge::WindowGameLogic<R>::getWindowRenderer() {
+    return (pge::WindowRenderer&) this->renderer;
 }

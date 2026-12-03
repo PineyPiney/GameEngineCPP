@@ -2,7 +2,7 @@
 
 #include "OrthographicCamera.h"
 
-pge::OrthographicCamera::OrthographicCamera(Window* window, glm::vec3 pos, glm::vec3 up, float height) : Camera(window, pos, up) {
+pge::OrthographicCamera::OrthographicCamera(Window* window, glm::vec3 pos, glm::vec3 up, float height) : Camera(window->getAspectRatio(), pos, up) {
     setHeight(height);
 }
 
@@ -22,7 +22,7 @@ glm::mat4 pge::OrthographicCamera::getProjection() const {
     return glm::ortho(-extents.x, extents.x, -extents.y, extents.y, range.x, range.y);
 }
 glm::vec2 pge::OrthographicCamera::getSpan() const {
-    return glm::vec2(window->getAspectRatio() * height, height);
+    return glm::vec2(aspectRatio * height, height);
 }
 pge::Ray pge::OrthographicCamera::getRay(glm::vec2* point) const {
     return Ray(glm::vec3(screenToWorld(*point), cameraPos.z), cameraFront);

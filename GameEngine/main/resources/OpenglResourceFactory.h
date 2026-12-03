@@ -8,6 +8,8 @@
 #include "shaders/opengl/OpenglShaderModule.h"
 #include "shaders/opengl/OpenglShaderParser.h"
 
+#include "../rendering/meshes/opengl/OpenglArrayMesh.h"
+#include "../rendering/meshes/opengl/OpenglIndexedMesh.h"
 #include "../util/extensions/string_extensions.h"
 #include "../util/GLFunc.h"
 #include "../util/GameEngineLogger.h"
@@ -30,6 +32,13 @@ namespace pge {
 
 		void updateShaderModule(ShaderModule* module, const std::string& code) override;
 		void updateRenderShader(RenderShader* shader) override;
+
+		OpenglArrayMesh* createArrayMesh(const std::string& name, const std::vector<VertexBufferData>& buffers) override {
+			return new OpenglArrayMesh(buffers);
+		}
+		OpenglIndexedMesh* createIndexedMesh(const std::string& name, const std::vector<VertexBufferData>& buffers, const void* indices, int numIndices) override {
+			return new OpenglIndexedMesh(buffers, indices, numIndices);
+		}
 
 		static void checkCompileErrors(int shader, const ShaderStage* stage, const std::string& shaderName);
 

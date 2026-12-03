@@ -54,7 +54,7 @@ namespace pge {
          * - [title]: The title of the window
          * - [pos]: The position of the window in pixels from the top left of the screen
          * - [size]: The size of the screen in pixels
-         * - [framebufferSize]: The size of the FrameBuffer for this window
+         * - [FramebufferSize]: The size of the Framebuffer for this window
          * - [frameSize]: The size of each edge of the window
          * - [contentScale]: The content scale of the window
          * - [opacity]: The opacity of the window
@@ -178,7 +178,7 @@ namespace pge {
         // Callbacks
         virtual void setMoveCallback(WindowCallback callback) = 0;
         virtual void setResizeCallback(WindowCallback callback) = 0;
-        virtual void setFrameBufferResizeCallback(WindowCallback callback) = 0;
+        virtual void setFramebufferResizeCallback(WindowCallback callback) = 0;
         //virtual void setCloseCallback(WindowCallback callback) = 0;
         //virtual void setRefreshCallback(WindowCallback callback) = 0;
         virtual void setFocusCallback(WindowCallback callback) = 0;

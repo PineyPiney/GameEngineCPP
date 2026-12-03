@@ -1,24 +1,25 @@
 #pragma once
 
+#include "ShaderModule.h"
 #include "Shader.h"
 #include "parameters/RenderShaderParameters.h"
 
-#include "../../rendering/RenderingApi.h"
-#include "../../rendering/meshes/Mesh.h"
+#include "../../rendering/RenderingManager.h"
 #include "../../util/ResourceKey.h"
 #include "../../util/RandomHelper.h"
 
 namespace pge {
 
-	class ResourcesLoader;
+	class ResourceFactory;
+
 	class RenderShader : public Shader {
 
 	private:
 		uint8_t screenMask = 0, lightMask = 0;
+		const RenderShaderParameters parameters;
 
 	public:
 		const ResourceKey id;
-		const RenderShaderParameters parameters;
 
 
 		RenderShader(const ResourceKey& id, const RenderShaderParameters parameters) : 
@@ -51,6 +52,8 @@ namespace pge {
 			return modules;
 		}
 
+		const RenderShaderParameters& getParameters() const { return parameters; }
+
 		virtual void reload() = 0;
 
 		void updateMasks() {
@@ -66,7 +69,7 @@ namespace pge {
 			lightMask = createMask<std::string, uint8_t>(lambda, { "dirLight.direction", "pointLight.position", "spotLight.position" });
 		}
 
-		virtual void draw(Mesh* mesh, RenderingApi* api) const = 0;
+		virtual void draw(Mesh* mesh, RenderingManager* api) const = 0;
 
 		const ShaderModule* getModule(const ShaderStage& stage) const {
 
@@ -84,6 +87,6 @@ namespace pge {
 
 		inline static RenderShader* missing = NULL;
 
-		static void initDefaultShader(ResourcesLoader& loader);
+		static void initDefaultShader(ResourceFactory* loader);
 	};
 }

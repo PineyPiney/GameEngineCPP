@@ -14,6 +14,6 @@ namespace pge {
 
         inline static glm::mat4 o = glm::mat4(1.0f);
 
-        Mat4Uniform(std::string name, std::function<const glm::mat4*(RendererI*)> getter = [](RendererI*) { return &Mat4Uniform::o; }) : Uniform(name, [getter](RendererI* r) { return (void*) getter(r); }, applier) {}
+        Mat4Uniform(std::string name, std::function<const glm::mat4*(Renderer*)> getter = [](Renderer*) { return &Mat4Uniform::o; }) : Uniform(name, [getter](Renderer* r) { return (void*) getter(r); }, applier) {}
     };
 }

@@ -6,7 +6,7 @@
 
 #include <glm/glm.hpp>
 
-#include "../../../rendering/RendererI.h"
+#include "../../../rendering/Renderer.h"
 
 namespace pge {
 
@@ -18,13 +18,13 @@ namespace pge {
     class Uniform {
 
     public:
-        Uniform(std::string name, std::function<void* (RendererI*)> getter, std::function<void(Shader*, std::string, const void*)> applier): name(name), getter(getter), applier(applier){}
+        Uniform(std::string name, std::function<void* (Renderer*)> getter, std::function<void(Shader*, std::string, const void*)> applier): name(name), getter(getter), applier(applier){}
 
         std::string name;
-        std::function<const void*(RendererI*)> getter;
+        std::function<const void*(Renderer*)> getter;
         std::function<void(Shader*, std::string, const void*)> applier;
 
-        void apply(Shader* shader, RendererI* renderer) {
+        void apply(Shader* shader, Renderer* renderer) {
             applier(shader, name, getter(renderer));
         }
 

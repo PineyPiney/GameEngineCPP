@@ -7,8 +7,8 @@ pge::ObjectCollection::ObjectCollection(){}
 void pge::ObjectCollection::addObject(GameObject* o) {
     // Add the object to this
 
-    auto list = operator[](o->getLayer());
-    list->push_back(o);
+    auto& list = operator[](o->getLayer());
+    list.push_back(o);
 
     // Add this to the object
     o->objects = this;
@@ -26,9 +26,9 @@ void pge::ObjectCollection::update(float interval) {
 
 }
 
-std::list<pge::GameObject*> pge::ObjectCollection::getAllObjects(int* layer, bool includeInactive) {
-    std::function<std::list<GameObject*>(GameObject, std::list<GameObject*>)> func = includeInactive ? &GameObject::allDescendants : &GameObject::allActiveDescendants;
-    std::list<pge::GameObject*> list;
+std::vector<pge::GameObject*> pge::ObjectCollection::getAllObjects(int* layer, bool includeInactive) {
+    std::function<void(GameObject, std::list<GameObject*>&)> func = includeInactive ? &GameObject::allDescendants : &GameObject::allActiveDescendants;
+    std::vector<pge::GameObject*> list;
     for (auto& [_, value] : map) {
         for (auto& obj : value) list.push_back(obj);
     }
@@ -39,25 +39,25 @@ std::list<pge::GameObject*> pge::ObjectCollection::getAllObjects(int* layer, boo
 
 //std::set<CollisionBox2D> getAllCollisions();
 
-std::list<pge::GameObject*>* pge::ObjectCollection::getGameItems() {
+pge::ObjectCollectionLayer& pge::ObjectCollection::getGameItems() {
     return this->operator[](0);
 }
-std::list<pge::GameObject*>* pge::ObjectCollection::getGuiItems() {
+pge::ObjectCollectionLayer& pge::ObjectCollection::getGuiItems() {
     return this->operator[](1);
 }
 
-std::list<pge::GameObject*>* pge::ObjectCollection::operator[](int layer) {
+pge::ObjectCollectionLayer& pge::ObjectCollection::operator[](int layer) {
     auto loc = map.find(layer);
     if (loc == map.end()) {
         map[layer] = {};
-        return &(map[layer]);
+        return map[layer];
     }
-    else return &(loc->second);
+    else return loc->second;
 }
 
 void pge::ObjectCollection::del() {
     for (auto& [_, list] : map) {
-        for (auto& obj : list) delete obj;
+        for (auto obj : list) delete obj;
     }
 }
 /*

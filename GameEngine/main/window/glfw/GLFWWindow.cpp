@@ -23,7 +23,6 @@ pge::GLFWWindow::GLFWWindow(const char* title, int width, int height, bool fullS
 
 
 void pge::GLFWWindow::init() {
-    configureGL();
     configureAL();
 }
 
@@ -263,7 +262,7 @@ void pge::GLFWWindow::setupCallbacks() {
     });
     glfwSetFramebufferSizeCallback(windowHandle, [](GLFWwindow* handle, int width, int height) {
         GLFWWindow* window = get(handle);
-        window->frameBufferResizeCallback(window);
+        window->FramebufferResizeCallback(window);
         });
 
     glfwSetWindowFocusCallback(windowHandle, [](GLFWwindow* handle, int focused) {
@@ -286,7 +285,7 @@ void pge::GLFWWindow::setupCallbacks() {
 
 void pge::GLFWWindow::setMoveCallback(WindowCallback callback){ moveCallback = callback; }
 void pge::GLFWWindow::setResizeCallback(WindowCallback callback){ resizeCallback = callback; }
-void pge::GLFWWindow::setFrameBufferResizeCallback(WindowCallback callback){ frameBufferResizeCallback = callback; }
+void pge::GLFWWindow::setFramebufferResizeCallback(WindowCallback callback){ FramebufferResizeCallback = callback; }
 void pge::GLFWWindow::setFocusCallback(WindowCallback callback) { focusCallback = callback; }
 void pge::GLFWWindow::setMinimiseCallback(WindowCallback callback) { minimiseCallback = callback; }
 void pge::GLFWWindow::setMaximiseCallback(WindowCallback callback) { maximiseCallback = callback; }
@@ -343,15 +342,6 @@ pge::GLFWWindow* pge::GLFWWindow::get(GLFWwindow* handle) {
     return (GLFWWindow*)glfwGetWindowUserPointer(handle);
 }
 
-void pge::GLFWWindow::configureGL(){
-    glfwMakeContextCurrent(windowHandle);
-
-    glfwShowWindow(windowHandle);
-
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        pge::GameEngineLogger::error("Failed to initialise glad");
-    }
-}
 void pge::GLFWWindow::configureAL(){
         
 }

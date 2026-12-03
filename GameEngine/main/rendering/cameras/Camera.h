@@ -4,25 +4,37 @@
 
 namespace pge {
 
-    class Camera : public CameraI {
-    public:
+	class Camera : public CameraI {
+	public:
 
-        Camera(Window* window, glm::vec3 pos = glm::vec3(0, 0, 5), glm::vec3 up = glm::vec3(0, 1, 0));
+		Camera(float aspectRatio, const glm::vec3& pos = glm::vec3(0, 0, 5), const glm::vec3& up = glm::vec3(0, 1, 0)) {
+			this->aspectRatio = aspectRatio;
+			cameraPos = pos;
+			cameraUp = up;
+		}
 
-        virtual void init() override;
+		virtual void init() override {
+			updateCameraRight();
+		}
 
-        virtual void setPos(glm::vec3& pos);
+		void setPos(glm::vec3& pos) {
+			cameraPos = coerceIn(pos, cameraMinPos, cameraMaxPos);
+		}
 
-        virtual void translate(glm::vec3& vec);
+		void translate(glm::vec3& vec) {
+			glm::vec3 newPos = cameraPos + vec;
+			cameraPos = coerceIn(newPos, cameraMinPos, cameraMaxPos);
+		}
 
-        virtual void translate(glm::vec2& vec);
+		void translate(glm::vec2& vec) {
+			glm::vec3 newPos = cameraPos + glm::vec3(vec, 0);
+			cameraPos = coerceIn(newPos, cameraMinPos, cameraMaxPos);
+		}
 
-        virtual void updateCameraVectors();
+		virtual glm::mat4 getView() const override {
+			return glm::lookAt(cameraPos, cameraPos + cameraFront, cameraUp);
+		}
 
-        virtual void updateAspectRatio() override;
-
-        virtual glm::mat4 getView() const override;
-
-        virtual void del() override;
-    };
+		virtual void del() override {}
+	};
 }

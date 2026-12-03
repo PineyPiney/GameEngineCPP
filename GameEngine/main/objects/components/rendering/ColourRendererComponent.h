@@ -1,9 +1,10 @@
 #pragma once
 
 #include "ShaderRenderedComponent.h"
-#include "../../util/shapes/SquareShape.h"
 
 #include "../../../resources/shaders/ShaderLoader.h"
+
+#include "../../../rendering/meshes/opengl/OpenglIndexedMesh.h"
 
 namespace pge {
 	class ColourRendererComponent : public ShaderRenderedComponent {
@@ -15,13 +16,13 @@ namespace pge {
 		static inline RenderShaderPromise shader2D = ShaderLoader::createRenderShaderPromise(ResourceKey("2D/colour"), ResourceKey("vertex/2D"), ResourceKey("fragment/colour"));
 
 		glm::vec4 colour;
-		VertexShape& vShape;
+		Mesh* mesh;
 
-		ColourRendererComponent(GameObject& parent, const glm::vec4& colour = glm::vec4(0, 0, 0, 1), RenderShader* const shader = shader2D.fetch(), VertexShape& vShape = SquareShape::getCenterSquareShape()) : ShaderRenderedComponent(parent, shader), colour(colour), vShape(vShape) {
+		ColourRendererComponent(GameObject& parent, const glm::vec4& colour = glm::vec4(0, 0, 0, 1), RenderShader* const shader = shader2D.fetch(), Mesh* mesh = Mesh::cornerQuadMesh) : ShaderRenderedComponent(parent, shader), colour(colour), mesh(mesh) {
 			
 		}
 
-		ColourRendererComponent(const ColourRendererComponent& other) : ColourRendererComponent(other.getParent(), colour, getShader(), vShape) {}
+		ColourRendererComponent(const ColourRendererComponent& other) : ColourRendererComponent(other.getParent(), colour, getShader(), mesh) {}
 
 		void setUniforms() override {
 			ShaderRenderedComponent::setUniforms();
@@ -32,11 +33,10 @@ namespace pge {
 			return {};
 		}
 
-		void render(RendererI* renderer, double tickDelta){
+		void render(Renderer* renderer, double tickDelta){
 			getShader()->setUp(getUniforms(), renderer);
-			auto model = getShader()->getMat4("model");
-			auto proj = getShader()->getMat4("projection");
-			vShape.bindAndDraw();
+			mesh->bind(renderer->getRenderingManager());
+			mesh->draw(renderer->getRenderingManager(), getShader());
 		}
 	};
 }

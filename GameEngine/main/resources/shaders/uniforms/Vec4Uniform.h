@@ -14,6 +14,6 @@ namespace pge {
 
         inline static glm::vec4 o = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
 
-        Vec4Uniform(std::string name, std::function<const glm::vec4*(RendererI*)> getter = [](RendererI*) { return &Vec4Uniform::o; }) : Uniform(name, [getter](RendererI* r) { return (void*)getter(r); }, applier) {}
+        Vec4Uniform(std::string name, std::function<const glm::vec4*(Renderer*)> getter = [](Renderer*) { return &Vec4Uniform::o; }) : Uniform(name, [getter](Renderer* r) { return (void*)getter(r); }, applier) {}
     };
 }

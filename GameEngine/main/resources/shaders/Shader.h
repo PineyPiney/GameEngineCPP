@@ -12,27 +12,28 @@
 #include "ShaderModule.h"
 #include "uniforms/Uniforms.h"
 #include "../../objects/Deletable.h"
-#include "../../rendering/RenderingApi.h"
 #include "../../util/ResourceKey.h"
 
 namespace pge {
+
+	class RenderingManager;
 
 	class Shader : public Deletable {
 
 
 	public:
 
-		virtual void use(RenderingApi* api) const = 0;
+		virtual void use(RenderingManager* api) const = 0;
 
-		virtual void setUniforms(Uniforms& uniforms, RendererI* renderer) {
+		virtual void setUniforms(Uniforms& uniforms, Renderer* renderer) {
 			if (uniforms.empty()) return;
 			for (auto& u : uniforms) {
 				u.apply(this, renderer);
 			}
 		}
-		virtual void endUniforms(RenderingApi* api) {}
-		virtual void setUp(Uniforms& uniforms, RendererI* renderer) {
-			use(NULL);
+		virtual void endUniforms(RenderingManager* api) {}
+		virtual void setUp(Uniforms& uniforms, Renderer* renderer) {
+			use(renderer->getRenderingManager());
 			setUniforms(uniforms, renderer);
 		}
 

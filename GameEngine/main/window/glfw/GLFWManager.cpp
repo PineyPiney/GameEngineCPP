@@ -4,6 +4,7 @@
 
 #include "GLFWManager.h"
 
+#include "../../util/GameEngineLogger.h"
 #include "../../util/input/knm/GLFWKeyboardInput.h"
 #include "../../util/input/knm/GLFWMouseInput.h"
 
@@ -28,6 +29,20 @@ pge::GLFWWindow* pge::GLFWManager::createWindow(const char* title, int width, in
 	inputs.push_back(GLFWKeyboardInput::create);
 	inputs.push_back(GLFWMouseInput::create);
 	GLFWWindow* window = new GLFWWindow(title, width, height, properties->isFullscreen, properties->isVSync, inputs, hints);
+
+	if (properties->graphics == Graphics::OPENGL) {
+
+		glfwMakeContextCurrent(window->windowHandle);
+
+		if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+			GameEngineLogger::error("Failed to initialise glad");
+			return NULL;
+		}
+
+		if (properties->isVSync) glfwSwapInterval(1);
+	}
+
+	glfwShowWindow(window->windowHandle);
 
 	return window;
 }

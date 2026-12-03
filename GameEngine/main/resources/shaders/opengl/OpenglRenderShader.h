@@ -36,7 +36,7 @@ namespace pge {
 		const ShaderModule** getStages() const override { return (const ShaderModule**) &stages; }
 		int getNumStages() const override { return (int) stages.size(); }
 
-		void use(RenderingApi* api) const override {
+		void use(RenderingManager* api) const override {
 			glUseProgram(program);
 		}
 
@@ -56,7 +56,7 @@ namespace pge {
 			updateMasks();
 		}
 
-		void draw(Mesh* mesh, RenderingApi* api) const override {
+		void draw(Mesh* mesh, RenderingManager* api) const override {
 
 		}
 

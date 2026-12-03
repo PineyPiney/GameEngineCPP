@@ -11,6 +11,7 @@
 //#include "video/VideoLoader.h"
 //#include "models/ModelLoader.h"
 
+#include "../rendering/meshes/Mesh.h"
 #include "../util/SystemValues.h"
 
 namespace pge {
@@ -36,12 +37,7 @@ namespace pge {
 		ResourcesLoader(ResourceFactory* factory, const std::vector<Source*> sources);
 
 		~ResourcesLoader() {
-			for (auto source : sources) delete source;
 		}
-		
-		virtual std::optional<std::ifstream> getStream(std::string name) = 0;
-		
-		std::map<std::string, std::ifstream* > getStreams();
 		
 		void loadInitialResources();
 		void loadResources();

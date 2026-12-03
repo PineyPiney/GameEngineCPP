@@ -18,24 +18,9 @@ pge::ResourcesLoader::ResourcesLoader(ResourceFactory* factory, const std::vecto
 	INSTANCE = this;
 }
 
-std::map<std::string, std::ifstream*> pge::ResourcesLoader::getStreams() {
-
-	std::map<std::string, std::ifstream*> map = {};
-	
-	for (std::string name : streamList) {
-		std::optional<std::ifstream> stream = getStream(name);
-		if (stream) {
-			std::ifstream& s = *stream;
-			stream->exceptions(std::ifstream::failbit || std::ifstream::badbit);
-			map[name] = &s;
-		}
-	}
-
-	return map;
-}
-
 void pge::ResourcesLoader::loadInitialResources() {
-	RenderShader::initDefaultShader(*this);
+	RenderShader::initDefaultShader(factory);
+	Mesh::initDefaultMeshes(factory);
 }
 
 void pge::ResourcesLoader::loadResources(){

@@ -19,6 +19,8 @@ namespace pge {
 		
 		}
 
+		GLuint getProgram() const { return program; }
+
 		void setOpenglBool(const std::string& name, bool value);
 		void setOpenglBools(const std::string& name, bool* values, int count);
 

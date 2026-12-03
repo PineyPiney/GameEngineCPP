@@ -3,54 +3,54 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 
 #include <glad/glad.h>
-#include<stb-master/stb_image_write.h>
+#include <stb-master/stb_image_write.h>
 
-#include "FrameBuffer.h"
+#include "Framebuffer.h"
 //#include "../resources/textures/TextureLoader.h"
 #include "../util/GameEngineLogger.h"
 
-pge::FrameBuffer::FrameBuffer() {
+pge::Framebuffer::Framebuffer() {
 
 }
 
 template <typename N>
-pge::FrameBuffer::FrameBuffer(glm::vec<2, N, glm::defaultp> size) : FrameBuffer((int)size.x, (int)size.y) {}
+pge::Framebuffer::Framebuffer(glm::vec<2, N, glm::defaultp> size) : Framebuffer((int)size.x, (int)size.y) {}
 
 
-int pge::FrameBuffer::getWidth() const {
+int pge::Framebuffer::getWidth() const {
     return parameter(GL_TEXTURE_WIDTH);
 }
-void pge::FrameBuffer::setWidth(int w) {
+void pge::Framebuffer::setWidth(int w) {
     generate(w, getHeight(), getInternalFormat());
 }
-int pge::FrameBuffer::getHeight() const {
+int pge::Framebuffer::getHeight() const {
     return parameter(GL_TEXTURE_HEIGHT);
 }
-void pge::FrameBuffer::setHeight(int h) {
+void pge::Framebuffer::setHeight(int h) {
     generate(getWidth(), h, getInternalFormat());
 }
-int pge::FrameBuffer::getInternalFormat() const {
+int pge::Framebuffer::getInternalFormat() const {
     return parameter(GL_TEXTURE_INTERNAL_FORMAT);
 }
-void pge::FrameBuffer::setInternalFormat(int f) {
+void pge::Framebuffer::setInternalFormat(int f) {
     generate(getWidth(), getHeight(), f);
 }
-int pge::FrameBuffer::getChannels() const {
+int pge::Framebuffer::getChannels() const {
     return formatToChannels(getInternalFormat());
 }
 
 
-void pge::FrameBuffer::setSize(int width, int height) {
+void pge::Framebuffer::setSize(int width, int height) {
     if (width > 0 && height > 0 && (width != getWidth() || height != getHeight())) {
         generate(width, height, getInternalFormat());
     }
 }
 
-void pge::FrameBuffer::setSize(const glm::ivec2& size) {
+void pge::Framebuffer::setSize(const glm::ivec2& size) {
     setSize(size.x, size.y);
 }
 
-void pge::FrameBuffer::generate(int width, int height, int internalFormat) {
+void pge::Framebuffer::generate(int width, int height, int internalFormat) {
 
     if (width == -1) width = getWidth();
     if (height == -1) height = getHeight();
@@ -74,49 +74,43 @@ void pge::FrameBuffer::generate(int width, int height, int internalFormat) {
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-void pge::FrameBuffer::generate(const glm::ivec2& size, int internalFormat) {
+void pge::Framebuffer::generate(const glm::ivec2& size, int internalFormat) {
     generate(size.x, size.y, internalFormat);
 }
 
-void pge::FrameBuffer::bind() const {
+void pge::Framebuffer::bind() const {
     glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 }
 
-void pge::FrameBuffer::draw(VertexShape& shape) {
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, TCB);
-    shape.bindAndDraw();
-}
-
-int pge::FrameBuffer::savePNG(std::string file) const {
+int pge::Framebuffer::savePNG(std::string file) const {
     void* d = getData();
     return stbi_write_png(file.c_str(), getWidth(), getHeight(), getChannels(), d, getChannels() * getWidth());
 }
 
-void* pge::FrameBuffer::getData(void* pixels) const {
+void* pge::Framebuffer::getData(void* pixels) const {
     if (!pixels) pixels = malloc((size_t)getWidth() * getHeight() * getChannels());
     bind();
     glGetTexImage(GL_TEXTURE_2D, 0, getInternalFormat(), GL_UNSIGNED_BYTE, pixels);
     return pixels;
 }
 
-void pge::FrameBuffer::del() {
+void pge::Framebuffer::del() {
     unsigned int b[] = { FBO, TCB, RBO };
     glDeleteFramebuffers(3, b);
 }
 
-int pge::FrameBuffer::parameter(int param) const {
+int pge::Framebuffer::parameter(int param) const {
     bind();
     int i;
     glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, param, &i);
     return i;
 }
 
-void pge::FrameBuffer::unbind() {
+void pge::Framebuffer::unbind() {
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-int pge::FrameBuffer::formatToChannels(int format){
+int pge::Framebuffer::formatToChannels(int format){
     switch (format) {
     case GL_RGB:
     case GL_BGR: return 3;

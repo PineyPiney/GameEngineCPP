@@ -36,11 +36,11 @@ void pge::Uniforms::setFloatsUniform(const char* name, std::function<float*(int*
     setv<pge::FloatsUniform, float>(name, getter);
 }
 
-void pge::Uniforms::setVec2UniformR(const char* name, std::function<glm::vec2(RendererI)> getter) {
+void pge::Uniforms::setVec2UniformR(const char* name, std::function<glm::vec2(Renderer)> getter) {
     set<pge::Vec2Uniform, glm::vec2>(name, getter);
 }
 
-void pge::Uniforms::setVec2iUniformR(const char* name, std::function<glm::ivec2(RendererI)> getter) {
+void pge::Uniforms::setVec2iUniformR(const char* name, std::function<glm::ivec2(Renderer)> getter) {
     set<pge::Vec2iUniform, glm::ivec2>(name, getter);
 }
 
@@ -52,7 +52,7 @@ void pge::Uniforms::setVec2isUniform(const char* name, std::function<glm::ivec2*
     setv<pge::Vec2isUniform, glm::ivec2>(name, getter);
 }
 
-void pge::Uniforms::setVec3UniformR(const char* name, std::function<glm::vec3(RendererI)> getter) {
+void pge::Uniforms::setVec3UniformR(const char* name, std::function<glm::vec3(Renderer)> getter) {
     set<pge::Vec3Uniform, glm::vec3>(name, getter);
 }
 
@@ -68,7 +68,7 @@ void pge::Uniforms::setVec3isUniform(const char* name, std::function<glm::ivec3*
     setv<pge::Vec3isUniform, glm::ivec3>(name, getter);
 }
 
-void pge::Uniforms::setVec4UniformR(const char* name, std::function<glm::vec4(RendererI)> getter) {
+void pge::Uniforms::setVec4UniformR(const char* name, std::function<glm::vec4(Renderer)> getter) {
     set<pge::Vec4Uniform, glm::vec4>(name, getter);
 }
 */
@@ -91,7 +91,7 @@ void pge::Uniforms::setVec4isUniform(const char* name, std::function<glm::ivec4*
 }
 */
 
-void pge::Uniforms::setMat4UniformR(const char* name, std::function<const glm::mat4*(RendererI*)> getter) {
+void pge::Uniforms::setMat4UniformR(const char* name, std::function<const glm::mat4*(Renderer*)> getter) {
     set(name, getter);
 }
 
@@ -106,10 +106,10 @@ void pge::Uniforms::setMat4Uniform(const char* name, std::function<const glm::ma
 //template<typename E>
 void pge::Uniforms::set(const char* name, std::function<const void*()> getter) {
     Uniform* uniform = operator[](name);
-    if(uniform) uniform->getter = [getter](RendererI*) { return getter(); };
+    if(uniform) uniform->getter = [getter](Renderer*) { return getter(); };
 }
 
-void pge::Uniforms::set(const char* name, std::function<const void*(RendererI*)> getter) {
+void pge::Uniforms::set(const char* name, std::function<const void*(Renderer*)> getter) {
     Uniform* uniform = operator[](name);
     if (uniform) uniform->getter = getter;
 }

@@ -1,11 +1,9 @@
 #pragma once
 
 #include <set>
-#include <list>
 #include <map>
 
-#include "GameObject.h"
-#include "menu_items/MenuItem.h"
+#include "ObjectCollectionLayer.h"
 //#include "util/collision/CollisionBox2D.h"
 
 namespace pge {
@@ -16,7 +14,7 @@ namespace pge {
 
         ObjectCollection();
 
-        std::map<int, std::list<GameObject*>> map = {};
+        std::map<int, ObjectCollectionLayer> map = {};
 
         void addObject(GameObject* o);
 
@@ -24,7 +22,7 @@ namespace pge {
 
         void update(float interval);
 
-        std::list<GameObject*> getAllObjects(int* layer = NULL, bool includeInactive = false);
+        std::vector<GameObject*> getAllObjects(int* layer = NULL, bool includeInactive = false);
 
         //std::list<Component> getAllComponents()
 
@@ -32,10 +30,10 @@ namespace pge {
 
         //std::set<CollisionBox2D> getAllCollisions();
 
-        std::list<GameObject*>* getGameItems();
-        std::list<GameObject*>* getGuiItems();
+        ObjectCollectionLayer& getGameItems();
+        ObjectCollectionLayer& getGuiItems();
 
-        std::list<GameObject*>* operator[](int layer);
+        ObjectCollectionLayer& operator[](int layer);
         //operator fun set(layer : Int, set : MutableSet <
         //operator fun set(layer : Int, obj : GameObject)
 

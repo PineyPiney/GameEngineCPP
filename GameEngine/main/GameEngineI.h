@@ -14,7 +14,7 @@ namespace pge{
     class GameEngineI {
     public:
 
-        virtual ResourcesLoader& getResourcesLoader() const = 0;
+        virtual ResourcesLoader& getResourcesLoader() = 0;
 
         Timer timer = Timer();
 

@@ -28,10 +28,10 @@ void pge::ShaderRenderedComponent::setUniforms() {
 
 	const RenderShader* shader = getShader();
 	Uniforms& uniforms = getUniforms();
-	if (shader->hasView()) uniforms.setMat4UniformR("view", &RendererI::getView);
-	if (shader->hasProj()) uniforms.setMat4UniformR("projection", &RendererI::getProjection);
-	if (shader->hasGUI()) uniforms.setMat4UniformR("guiProjection", &RendererI::getGuiProjection);
-	//if (shader.hasPort()) uniforms.setVec2iUniformR("viewport", &RendererI::getViewportSize);
-	//if (shader.hasPos()) uniforms.setVec3UniformR("viewPos", &RendererI::getViewPos);
+	if (shader->hasView()) uniforms.setMat4UniformR("view", &Renderer::getViewPtr);
+	if (shader->hasProj()) uniforms.setMat4UniformR("projection", &Renderer::getProjectionPtr);
+	if (shader->hasGUI()) uniforms.setMat4UniformR("guiProjection", &Renderer::getGuiProjectionPtr);
+	//if (shader.hasPort()) uniforms.setVec2iUniformR("viewport", &Renderer::getViewportSize);
+	//if (shader.hasPos()) uniforms.setVec3UniformR("viewPos", &Renderer::getViewPos);
 	uniforms.setMat4Uniform("model", [this]() { return &this->getParent().getWorldModel(); });
 }
