@@ -5,6 +5,8 @@
 #include <GLFW/glfw3.h>
 
 #include "ResourcesLoader.h"
+
+#include "textures/TextureLoader.h"
 #include "../util/GameEngineLogger.h"
 #include "../util/maths/maths.h"
 
@@ -20,13 +22,16 @@ pge::ResourcesLoader::ResourcesLoader(ResourceFactory* factory, const std::vecto
 
 void pge::ResourcesLoader::loadInitialResources() {
 	RenderShader::initDefaultShader(factory);
+	Texture2D::initDefaultTexture(factory);
 	Mesh::initDefaultMeshes(factory);
 }
 
 void pge::ResourcesLoader::loadResources(){
 
 	auto shaderTime = round(timeActionM([=]() { loadShaders(); }));
+	auto textureTime = round(timeActionM([=]() { loadTextures(); }));
 	GameEngineLogger::info("Loaded Shaders in " + std::to_string(shaderTime) + " ms");
+	GameEngineLogger::info("Loaded Textures in " + std::to_string(textureTime) + " ms");
 	//auto streamMap = getStreams();
 
 	//GameEngineLogger::info("Loaded Shaders in " + std::to_string(round(timeActionM([this, streamMap]() { loadShaders(streamMap); }), 2)) + " ms");
@@ -42,22 +47,30 @@ void pge::ResourcesLoader::loadShaders(){
 	});
 	ShaderLoader::INSTANCE.reloadAll();
 }
-void pge::ResourcesLoader::loadTextures(std::map<std::string, std::ifstream*> streamMap){
-	//TextureLoader::INSTANCE.loadTextures(streamMap);
+void pge::ResourcesLoader::loadTextures(){
+	Streams paramStreams(*this, "textures/", { "params" });
+	Streams imageStreams(*this, "textures/", TextureLoader::fileTypes);
+
+	paramStreams.useEachStream([=](auto& name, auto& stream) {
+		TextureLoader::INSTANCE.loadParameters(name, stream);
+	});
+	imageStreams.useEachStream([=](auto& name, auto& stream) {
+		TextureLoader::INSTANCE.loadTexture(name, stream, factory);
+	});
 }
-void pge::ResourcesLoader::loadAudio(std::map<std::string, std::ifstream*> streamMap){
+void pge::ResourcesLoader::loadAudio(){
 
 	}
 void pge::ResourcesLoader::loadVideos(){
 
 	}
-void pge::ResourcesLoader::loadModels(std::map<std::string, std::ifstream> streamMap) {
+void pge::ResourcesLoader::loadModels() {
 
 }
 
 void pge::ResourcesLoader::cleanUp() const{
 	ShaderLoader::INSTANCE.del();
-	//TextureLoader::INSTANCE.del();
+	TextureLoader::INSTANCE.del();
 	//AudioLoader::INSTANCE.del();
 	//VideoLoader::INSTANCE.del();
 	//ModelLoader::INSTANCE.del();
@@ -84,13 +97,13 @@ double pge::ResourcesLoader::timeActionM(std::function<void()> action) {
 
 }
 
-std::pair<char*, unsigned int> pge::ResourcesLoader::resourceToBytes(std::ifstream& stream) {
+std::pair<unsigned char*, unsigned int> pge::ResourcesLoader::resourceToBytes(std::istream& stream) {
 	stream.seekg(0, std::ios::end);
 	size_t fileSize = stream.tellg();
 	char* data = (char*)malloc(fileSize); // used to store text data
 	stream.seekg(0, std::ios::beg);
 	stream.read(data, fileSize);
-	return { data, (unsigned int) fileSize };
+	return { (unsigned char*) data, (unsigned int) fileSize };
 }
 
 /**

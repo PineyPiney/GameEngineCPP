@@ -4,25 +4,16 @@
 
 namespace pge {
 
-	class ChannelFormat {
+	struct ChannelFormat {
 
-	private:
 		const std::string name;
 		int opengl;
 		int bytes;
 
-		ChannelFormat(const std::string name, int opengl, int bytes) : name(name), opengl(opengl), bytes(bytes) {}
 		ChannelFormat(const ChannelFormat& other) = delete;
+		void operator=(ChannelFormat& other) = delete;
+		bool operator==(const ChannelFormat& other) const {	return this == &other; }
 
-	public:
-
-		const std::string getName() const { return name; }
-		int getOpengl() const { return opengl; }
-		int getBytes() const { return bytes; }
-
-		bool operator==(const ChannelFormat& other) const {
-			return this == &other;
-		}
 		static const ChannelFormat BYTE;
 		static const ChannelFormat UBYTE;
 		static const ChannelFormat SNORM8;
@@ -48,5 +39,9 @@ namespace pge {
 		static const ChannelFormat FLOAT111110;
 
 		static const ChannelFormat* all[21];
+
+
+	private:
+		ChannelFormat(const std::string name, int opengl, int bytes) : name(name), opengl(opengl), bytes(bytes) {}
 	};
 }

@@ -1,13 +1,14 @@
 #pragma once
 
+#include <algorithm>
+
 #include "ChannelFormat.h"
 #include "../../util/GraphicsEnum.h"
 
 namespace pge {
 
-	class TextureFormat : public GraphicsEnum {
+	struct TextureFormat : public GraphicsEnum {
 
-	private:
 		const std::string name;
 		int opengl;
 		int openglLayout;
@@ -15,20 +16,13 @@ namespace pge {
 		int vulkan;
 		int pixelSize;
 
-		TextureFormat(const std::string name, int opengl, int openglLayout, const ChannelFormat& pixelType, int vulkan, int pixelSize) : name(name), opengl(opengl), openglLayout(openglLayout), pixelType(pixelType), vulkan(vulkan), pixelSize(pixelSize) {}
+		TextureFormat(const TextureFormat& other) = delete;
+		void operator=(TextureFormat& other) = delete;
+		bool operator==(const TextureFormat& other) const { return this == &other; }
 
-	public:
-
-		const std::string getName() const { return name; }
 		int getOpengl() const override { return opengl; }
-		int getOpenglLayout() const { return openglLayout; }
-		const ChannelFormat& getPixelType() const { return pixelType; }
 		int getVulkan() const override { return vulkan; }
-		int getPixelSize() const { return pixelSize; }
 
-		bool operator==(const TextureFormat& other) const {
-			return this == &other;
-		}
 
 		static const TextureFormat R8;
 		static const TextureFormat R16;
@@ -125,5 +119,14 @@ namespace pge {
 		static const TextureFormat DEPTH32F_STENCIL8U;
 
 		static const TextureFormat* all[74];
+
+		static inline const TextureFormat* fromGlConst(int value) {
+			auto end = all + 74;
+			auto p = std::find_if(all, end, [value](const TextureFormat* format) { return format->opengl == value; });
+			return p == end ? NULL : *p;
+		}
+
+		private:
+			TextureFormat(const std::string& name, int opengl, int openglLayout, const ChannelFormat& pixelType, int vulkan, int pixelSize) : name(name), opengl(opengl), openglLayout(openglLayout), pixelType(pixelType), vulkan(vulkan), pixelSize(pixelSize) {}
 	};
 }

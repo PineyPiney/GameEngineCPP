@@ -54,9 +54,6 @@
     <ClCompile Include="main\util\GLFunc.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main\util\Logger.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="main\util\ResourceKey.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -70,9 +67,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\rendering\DefaultWindowGameRenderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main\rendering\Framebuffer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\GameEngine.cpp">
@@ -232,6 +226,33 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="main\resources\shaders\parameters\InputTopology.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\textures\Texture2D.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\textures\parameters\TextureWrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\textures\parameters\TextureFilter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\textures\TextureLoader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\shaders\parameters\PolygonMode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\shaders\parameters\CullMode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\shaders\parameters\CompareOp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\shaders\parameters\BlendOp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main\resources\shaders\parameters\BlendFactor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -617,13 +638,99 @@
     <ClInclude Include="main\rendering\meshes\opengl\OpenglArrayMesh.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="main\resources\textures\Texture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\Texture2D.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\parameters\TextureParameters.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\parameters\TextureWrap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\parameters\TextureFilter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\opengl\OpenglTexture2D.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\opengl\OpenglTexture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\objects\components\rendering\TextureComponent.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\textures\TextureLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\uniforms\TextureUniform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\rendering\opengl\OpenglCDSFramebuffer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\parameters\PolygonMode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\parameters\CullMode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\parameters\CompareOp.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\parameters\Blending.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\parameters\BlendOp.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="main\resources\shaders\parameters\BlendFactor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="resources\shaders\fragment\frame_buffer.fs">
+    <None Include="resources\shaders\fragment\framebuffer.fs">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="resources\shaders\vertex\frame_buffer.vs">
+    <None Include="resources\shaders\vertex\framebuffer.vs">
       <Filter>Resource Files</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="resources\textures\editor\arrow.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\box.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\editor ui.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\folders.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\icons.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\rotate_ne.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\rotate_nw.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\rotate_se.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\rotate_sw.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\scroll_bar.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\editor\up_arrow.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

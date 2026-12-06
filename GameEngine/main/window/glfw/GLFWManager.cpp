@@ -10,7 +10,7 @@
 
 void pge::GLFWManager::init() {
 	GLFWerrorfun cb = [](int code, const char* desc) {
-		std::cout << "Encountered GLFW Error " << code << ".\n" << desc;
+		GameEngineLogger::error("Encountered GLFW Error " + std::to_string(code) + ": " + desc);
 	};	
 	glfwSetErrorCallback(cb);
 	
@@ -31,8 +31,6 @@ pge::GLFWWindow* pge::GLFWManager::createWindow(const char* title, int width, in
 	GLFWWindow* window = new GLFWWindow(title, width, height, properties->isFullscreen, properties->isVSync, inputs, hints);
 
 	if (properties->graphics == Graphics::OPENGL) {
-
-		glfwMakeContextCurrent(window->windowHandle);
 
 		if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
 			GameEngineLogger::error("Failed to initialise glad");

@@ -1,20 +1,25 @@
 #pragma once
 
 #include <string>
+#include <iostream>
 
 namespace pge {
 	class Logger {
-	public:
-		Logger(std::string name);
-
-		void log(std::string msg, std::string level);
-		void info(std::string msg);
-		void debug(std::string msg);
-		void warn(std::string msg);
-		void error(std::string msg);
-		void trace(std::string msg);
 
 	private:
 		std::string name;
+
+	public:
+		Logger(const std::string& name) : name(name) {}
+
+		void log(const std::string& msg, const std::string& level){
+			std::cout << name << " [" << level << "] : " << msg << std::endl;
+		}
+
+		void info(const std::string& msg) { log(msg, "INFO"); }
+		void debug(const std::string& msg) { log(msg, "DEBUG"); }
+		void warn(const std::string& msg) { log(msg, "WARN"); }
+		void error(const std::string& msg) { log(msg, "ERROR"); }
+		void trace(const std::string& msg) { log(msg, "TRACE"); }
 	};
 }

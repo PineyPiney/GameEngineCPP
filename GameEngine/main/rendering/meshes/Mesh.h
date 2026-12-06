@@ -26,7 +26,12 @@ namespace pge {
 
 		virtual void bind(RenderingManager* api) const = 0;
 
-		virtual void draw(RenderingManager* api, RenderShader* shader) const = 0;
+		virtual void draw(RenderingManager* api, const RenderShader* shader) const = 0;
+
+		virtual void bindAndDraw(RenderingManager* api, const RenderShader* shader) {
+			bind(api);
+			draw(api, shader);
+		}
 
 		virtual int getCount() const = 0;
 

@@ -43,10 +43,10 @@ namespace pge {
 		void loadResources();
 		
 		void loadShaders();
-		void loadTextures(std::map<std::string, std::ifstream*> streamMap);
-		void loadAudio(std::map<std::string, std::ifstream*> streamMap);
+		void loadTextures();
+		void loadAudio();
 		void loadVideos();
-		void loadModels(std::map<std::string, std::ifstream> streamMap);
+		void loadModels();
 				
 		void cleanUp() const;
 		
@@ -56,7 +56,7 @@ namespace pge {
 		static double timeAction(std::function<void()> action);
 		static double timeActionM(std::function<void()> action);
 
-		static std::pair<char*, unsigned int> resourceToBytes(std::ifstream& stream);
+		static std::pair<unsigned char*, unsigned int> resourceToBytes(std::istream& stream);
 
 		static inline bool exists() { return INSTANCE; }
 		static ResourcesLoader& getInstance() { return *INSTANCE; }
@@ -65,7 +65,7 @@ namespace pge {
 
 		public:
 			ResourcesLoader& loader;
-			const std::string& prefix;
+			const std::string prefix;
 			const std::vector<std::string> extensions;
 			std::vector<std::pair<Source*, std::vector<std::string>>> sources = {};
 

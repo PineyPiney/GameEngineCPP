@@ -17,6 +17,7 @@
 namespace pge {
 
 	class RenderingManager;
+	class Texture;
 
 	class Shader : public Deletable {
 
@@ -100,6 +101,9 @@ namespace pge {
 
 		virtual void setMat4(const std::string& name, glm::mat4& value) = 0;
 		virtual void setMat4s(const std::string& name, glm::mat4* value, int count) = 0;
+
+		virtual void setTexture(const std::string& name, Texture* texture) = 0;
+		virtual void setTexture(int binding, Texture* texture) = 0;
 
 		/*
 		SSBO stuff goes here

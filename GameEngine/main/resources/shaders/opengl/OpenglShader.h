@@ -2,12 +2,14 @@
 
 #include "OpenglShaderModule.h"
 #include "../Shader.h"
+#include "../../textures/opengl/OpenglTexture.h"
 
 namespace pge {
 	class OpenglShader : public Deletable {
 
 	protected:
 		GLuint program;
+		std::map<std::string, int> textureBindings;
 
 		void attachStage(const OpenglShaderModule* module) {
 			glAttachShader(program, module->handle);
@@ -62,14 +64,36 @@ namespace pge {
 		void setOpenglMat4(const std::string& name, glm::mat4& value);
 		void setOpenglMat4s(const std::string& name, glm::mat4* value, int count);
 
+		void setOpenglTexture(const std::string& name, OpenglTexture* texture) {
+			if (!textureBindings.contains(name)) return;
+			int binding = textureBindings[name];
+			setOpenglInt(name, binding);
+			texture->bind(binding);
+			int width = texture->parameter(GL_TEXTURE_WIDTH);
+		}
+		void setOpenglTexture(int binding, OpenglTexture* texture) {
+			texture->bind(binding);
+		}
 
 		glm::vec4 getOpenglVec4(const std::string& name) const;
 
 		glm::mat4 getOpenglMat4(const std::string& name) const;
 
 		/*
-		SSBO stuff goes here
+		SSBO stuff goes here"
 		*/
+
+		void mapTextureBindings(const std::vector<const ShaderModule*>& modules) {
+			int i = 0;
+			for (auto module : modules) {
+				for (auto& [name, type] : module->getUniforms()) {
+					if (textureBindings.contains(name)) continue;
+					if (std::regex_match(type, DataType::Sampler::regex) || std::regex_match(type, DataType::Image::regex)) {
+						textureBindings[name] = i++;
+					}
+				}
+			}
+		}
 
 		Uniforms compileOpenglUniforms(const std::vector<const ShaderModule*>&) const;
 		int getVar(const std::string& name) const;

@@ -3,13 +3,13 @@
 #include "ShaderRenderedComponent.h"
 
 #include "../../../resources/shaders/ShaderLoader.h"
+#include "../../../resources/textures/Texture2D.h"
 
 #include "../../../rendering/meshes/opengl/OpenglIndexedMesh.h"
 
 namespace pge {
 	class ColourRendererComponent : public ShaderRenderedComponent {
 	public:
-
 
 		static inline glm::vec4 defaultColour = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
 		static inline RenderShaderPromise shader3D = ShaderLoader::createRenderShaderPromise(ResourceKey("3D/colour"), ResourceKey("vertex/3D"), ResourceKey("fragment/colour"));
@@ -30,13 +30,12 @@ namespace pge {
 		}
 
 		std::vector<Mesh*> getMeshes() const override {
-			return {};
+			return { mesh };
 		}
 
 		void render(Renderer* renderer, double tickDelta){
 			getShader()->setUp(getUniforms(), renderer);
-			mesh->bind(renderer->getRenderingManager());
-			mesh->draw(renderer->getRenderingManager(), getShader());
+			getShader()->draw(mesh, renderer->getRenderingManager());
 		}
 	};
 }

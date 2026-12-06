@@ -5,10 +5,9 @@
 
 #include "Uniform.h"
 
-#include "../../../rendering/Renderer.h"
-
 namespace pge {
 
+    class Texture;
     class Uniforms {
 
     public:
@@ -16,6 +15,38 @@ namespace pge {
 
         Uniforms(std::vector<Uniform> uniforms) : uniforms(uniforms) {}
 
+        void set(const char* name, std::function<const void* ()> getter) {
+            Uniform* uniform = operator[](name);
+            if (uniform) uniform->getter = [getter](Renderer*) { return getter(); };
+        }
+
+        void set(const char* name, std::function<const void* (Renderer*)> getter) {
+            Uniform* uniform = operator[](name);
+            if (uniform) uniform->getter = getter;
+        }
+
+        template<typename U, typename E>
+        void setv(const char* name, std::function<E* (int*)> getter) {
+
+        }
+
+        Uniform* operator[](const char* name) {
+            for (auto& uniform : uniforms) {
+                if (uniform.name == name) {
+                    return &uniform;
+                }
+            }
+            return NULL;
+        }
+
+        bool empty() const { return uniforms.empty(); }
+
+        std::vector<Uniform>::iterator begin() {
+            return uniforms.begin();
+        }
+        std::vector<Uniform>::iterator end() {
+            return uniforms.end();
+        }
 
         /*
         void setBoolUniform(const char* name, std::function<bool()> getter);
@@ -79,30 +110,10 @@ namespace pge {
         
         //void setMat4sUniform(const char* name, std::function<glm::mat4* (int*)> getter);
 
-
-        void set(const char* name, std::function<const void*()> getter);
-
-        void set(const char* name, std::function<const void*(Renderer*)> getter);
-
-        template<typename U, typename E>
-        void setv(const char* name, std::function<E*(int*)> getter);
-
-        Uniform* operator[](const char* name) {
-            for (auto& uniform : uniforms) {
-                if (uniform.name == name) {
-                    return &uniform;
-                }
-            }
-            return NULL;
+        void setTextureUniform(const char* name, std::function<const Texture* ()> getter) {
+            set(name, getter);
         }
 
-        bool empty() const { return uniforms.empty(); }
-
-        std::vector<Uniform>::iterator begin() {
-            return uniforms.begin();
-        }
-        std::vector<Uniform>::iterator end() {
-            return uniforms.end();
-        }
+        static void parseUniform(const std::string& name, const std::string& type, std::vector<Uniform>& dst);
     };
 }

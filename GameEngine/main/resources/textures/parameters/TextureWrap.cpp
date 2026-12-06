@@ -1,0 +1,21 @@
+#pragma once
+
+#include<glad/glad.h>
+#include <vulkan/vulkan_core.h>
+
+#include "TextureWrap.h"
+
+namespace pge {
+	const TextureWrap TextureWrap::REPEAT("REPEAT", GL_REPEAT, VK_SAMPLER_ADDRESS_MODE_REPEAT);
+	const TextureWrap TextureWrap::MIRRORED_REPEAT("MIRRORED_REPEAT", GL_MIRRORED_REPEAT, VK_SAMPLER_ADDRESS_MODE_MIRRORED_REPEAT);
+	const TextureWrap TextureWrap::CLAMP_TO_EDGE("CLAMP_TO_EDGE", GL_CLAMP_TO_EDGE, VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE);
+	const TextureWrap TextureWrap::CLAMP_TO_BORDER("CLAMP_TO_BORDER", GL_CLAMP_TO_BORDER, VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER);
+	const TextureWrap TextureWrap::MIRROR_CLAMP_TO_EDGE("MIRROR_CLAMP_TO_EDGE", GL_MIRROR_CLAMP_TO_EDGE, VK_SAMPLER_ADDRESS_MODE_MIRROR_CLAMP_TO_EDGE);
+	const TextureWrap* TextureWrap::all[5] = {
+		&REPEAT,
+		&MIRRORED_REPEAT,
+		&CLAMP_TO_EDGE,
+		&CLAMP_TO_BORDER,
+		&MIRROR_CLAMP_TO_EDGE,
+	};
+}

@@ -12,6 +12,7 @@ namespace pge {
 		Window* window;
 		PresentingManager* manager;
 		CameraI* camera;
+		Framebuffer* framebuffer = manager->createFramebuffer(window->getFramebufferSize());
 
 		glm::ivec2 viewportSize;
 		float aspectRatio = 1.0f;
@@ -24,8 +25,6 @@ namespace pge {
 		DefaultWindowGameRenderer(Window* window, CameraI* camera, const std::function<PresentingManager*(Renderer*)>& managerFact) : window(window), camera(camera), viewportSize(window->getFramebufferSize()), manager(managerFact(this)) {}
 
 		DefaultWindowGameRenderer(WindowedGameEngine<DefaultWindowGameRenderer>* engine, const std::string& name, const std::function<CameraI* (Window*)>& camera) : DefaultWindowGameRenderer(engine->getWindow(), camera(engine->getWindow()), [name, engine](Renderer* renderer) { return engine->getGraphicsApi()->createPresentingManager(name, engine->getWindow()); }) {}
-
-		Framebuffer buffer = Framebuffer();
 
 		Window* getWindow() const override { return window; }
 		CameraI* getCamera() override { return camera; }
@@ -40,36 +39,40 @@ namespace pge {
 
 		virtual void init() override {
 			camera->init();
-			buffer.generate(window->getFramebufferSize());
+			framebuffer->init();
 		}
 
 		void render(void* game, double tickDelta) override {
 			view = getCamera()->getView();
 			projection = getCamera()->getProjection();
 
-			glDisable(GL_DEPTH_TEST);
-			glDisable(GL_CULL_FACE);
-
 			auto manager = getRenderingManager();
-			glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
-			glClear(GL_COLOR_BUFFER_BIT);
+			if (!manager->beginPresentation()) return;
+
+			manager->bindFramebuffer(framebuffer, getViewport(), glm::vec4(1.0f, 0.0f, 0.0f, 1.0f), -1.0f);
 
 			renderLayer<DefaultWindowGameRenderer>(0, game, tickDelta);
+
+			//bool saved = framebuffer->getColour()->savePNG("debug");
+
+			manager->endFramebuffer(framebuffer);
+			manager->copyFramebuffer(framebuffer, window, this);
 		}
 
 		void updateAspectRatio(Window* window) override {
 			viewportSize = window->getFramebufferSize();
 			aspectRatio = window->getAspectRatio();
 			getCamera()->updateAspectRatio(aspectRatio);
-			buffer.setSize(viewportSize);
+			framebuffer->setSize(viewportSize.x, viewportSize.y);
+			getRenderingManager()->updateGui(guiProjection, aspectRatio);
 			//manager.
 		}
 
-		virtual void deleteFramebuffers() {
-			buffer.del();
+		virtual void del() {
+			framebuffer->del();
+			manager->del();
+			camera->del();
+			delete framebuffer, camera, manager;
 		}
-
-		virtual void del() {}
-
 	};
 }

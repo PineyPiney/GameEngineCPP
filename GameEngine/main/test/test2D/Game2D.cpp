@@ -4,15 +4,16 @@
 //#include "../../GameEngine/objects/util/shapes/SquareShape.h"
 #include "../../util/maths/maths.h"
 #include "../../objects/components/rendering/ColourRendererComponent.h"
+#include "../../objects/components/rendering/TextureComponent.h"
+#include "../../resources/textures/TextureLoader.h"
 #include "../../window/WindowedGameEngine.h"
 
 pge::Game2D::Game2D(WindowedGameEngineI* gameEngine) : WindowGameLogic<Game2DRenderer>(gameEngine, Game2DRenderer((WindowedGameEngine<DefaultWindowGameRenderer>*) gameEngine, "Game2D", [](Window* window) { return new OrthographicCamera(window); })) {
     o = new GameObject("Colour Square");
-    auto c = new ColourRendererComponent(*o, glm::vec4(0.0f, 0.0f, 1.0f, 1.0f), ColourRendererComponent::shader3D.fetch(), Mesh::centerCubeMesh);
+    auto c = new ColourRendererComponent(*o, glm::vec4(0.0f, 0.0f, 1.0f, 1.0f));
     o->addComponent(c);
-    o->setPosition(glm::vec3(1.0, 1.0, 0.0));
-    o->setRotation(glm::quat(glm::vec3(0.7, 0.7, .7)));
-    o->setScale(glm::vec3(5.0, 2.0, 1.0));
+    o->setPosition(glm::vec3(-3.0, -1.0, 0.0));
+    o->setScale(glm::vec3(2.0, 1.0, 1.0));
 }
 
 pge::Game2D::~Game2D() {
@@ -22,6 +23,17 @@ pge::Game2D::~Game2D() {
 void pge::Game2D::addObjects() {
 
     add(o);
+
+    GameObject* textured = new GameObject("Textured");
+    Texture2D* texture = TextureLoader::operator[](ResourceKey("editor/box"));
+    int width = texture->getWidth();
+    TextureComponent* t = new TextureComponent(*textured, texture, TextureComponent::shader3D.fetch(), Mesh::cornerCubeMesh);
+    textured->addComponent(t);
+    textured->setPosition(glm::vec3(1.0, 1.0, 0.0));
+    textured->setRotation(glm::quat(glm::vec3(0.7, 0.7, .7)));
+    textured->setScale(glm::vec3(5.0, 2.0, 1.0));
+
+    add(textured);
     //add(texture);
     //add(model1);
     //add(model2);

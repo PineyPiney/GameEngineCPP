@@ -1,0 +1,31 @@
+#pragma once
+
+#include<glad/glad.h>
+#include <vulkan/vulkan_core.h>
+
+#include "BlendFactor.h"
+
+namespace pge {
+	const BlendFactor BlendFactor::ZERO("ZERO", GL_ZERO, VK_BLEND_FACTOR_ZERO);
+	const BlendFactor BlendFactor::ONE("ONE", GL_ONE, VK_BLEND_FACTOR_ONE);
+	const BlendFactor BlendFactor::SRC_COLOR("SRC_COLOR", GL_SRC_COLOR, VK_BLEND_FACTOR_SRC_COLOR);
+	const BlendFactor BlendFactor::ONE_MINUS_SRC_COLOR("ONE_MINUS_SRC_COLOR", GL_ONE_MINUS_SRC_COLOR, VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR);
+	const BlendFactor BlendFactor::SRC_ALPHA("SRC_ALPHA", GL_SRC_ALPHA, VK_BLEND_FACTOR_SRC_ALPHA);
+	const BlendFactor BlendFactor::ONE_MINUS_SRC_ALPHA("ONE_MINUS_SRC_ALPHA", GL_ONE_MINUS_SRC_ALPHA, VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA);
+	const BlendFactor BlendFactor::DST_COLOR("DST_COLOR", GL_DST_COLOR, VK_BLEND_FACTOR_DST_COLOR);
+	const BlendFactor BlendFactor::ONE_MINUS_DST_COLOR("ONE_MINUS_DST_COLOR", GL_ONE_MINUS_DST_COLOR, VK_BLEND_FACTOR_ONE_MINUS_DST_COLOR);
+	const BlendFactor BlendFactor::DST_ALPHA("DST_ALPHA", GL_DST_ALPHA, VK_BLEND_FACTOR_DST_ALPHA);
+	const BlendFactor BlendFactor::ONE_MINUS_DST_ALPHA("ONE_MINUS_DST_ALPHA", GL_ONE_MINUS_DST_ALPHA, VK_BLEND_FACTOR_ONE_MINUS_DST_ALPHA);
+	const BlendFactor* BlendFactor::all[10] = {
+		&ZERO,
+		&ONE,
+		&SRC_COLOR,
+		&ONE_MINUS_SRC_COLOR,
+		&SRC_ALPHA,
+		&ONE_MINUS_SRC_ALPHA,
+		&DST_COLOR,
+		&ONE_MINUS_DST_COLOR,
+		&DST_ALPHA,
+		&ONE_MINUS_DST_ALPHA,
+	};
+}

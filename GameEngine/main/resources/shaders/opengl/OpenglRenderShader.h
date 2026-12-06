@@ -29,6 +29,7 @@ namespace pge {
 		OpenglRenderShader(const ResourceKey& id, const OpenglShaderModule* vertex, const OpenglShaderModule* fragment, const std::vector<OpenglShaderModule*>& stages, const RenderShaderParameters& parameters) :
 			OpenglShader(glCreateProgram()),
 			RenderShader(id, parameters), vertex(vertex), fragment(fragment), stages(stages), vertexKey(ResourceKey(vertex->getName())), fragmentKey(ResourceKey(vertex->getName())), optionalKeys(pgeutil::map<OpenglShaderModule*, ResourceKey>(stages, [](const OpenglShaderModule* stage) { return ResourceKey(stage->getName()); })) {
+			mapTextureBindings(getAllModules());
 		}
 
 		const ShaderModule* getVertex() const override { return vertex; }
@@ -53,11 +54,47 @@ namespace pge {
 			
 			glLinkProgram(program);
 			checkCompileErrors(id.key);
+			mapTextureBindings(getAllModules());
 			updateMasks();
 		}
 
-		void draw(Mesh* mesh, RenderingManager* api) const override {
+		void setParameters() const {
+			const RenderShaderParameters& params = getParameters();
+			glPolygonMode(GL_FRONT_AND_BACK, params.fillMode.opengl);
 
+			if (params.cullMode == CullMode::NONE) glDisable(GL_CULL_FACE);
+			else {
+				glEnable(GL_CULL_FACE);
+				glCullFace(params.cullMode.opengl);
+			}
+
+			if (params.depthOp) {
+				glEnable(GL_DEPTH_TEST);
+				glDepthFunc(params.depthOp->opengl);
+			}
+			else glDisable(GL_DEPTH_TEST);
+
+			if (params.blend) {
+				glEnable(GL_BLEND);
+				auto& [src, dst, op] = params.blending;
+
+				if (params.blending.factorsAreSame()) glBlendFunc(src.rgb.opengl, dst.rgb.opengl);
+				else glBlendFuncSeparate(src.rgb.opengl, dst.rgb.opengl, src.alpha.opengl, dst.alpha.opengl);
+
+				if (params.blending.opsAreSame()) glBlendEquation(op.rgb.opengl);
+				else glBlendEquationSeparate(op.rgb.opengl, op.alpha.opengl);
+			}
+			else glDisable(GL_BLEND);
+
+			if (params.tesselation > 0) glPatchParameteri(GL_PATCH_VERTICES, params.tesselation);
+
+			if (params.multisampling > 0) glEnable(GL_MULTISAMPLE); 
+			else glDisable(GL_MULTISAMPLE);
+		}
+
+		void draw(Mesh* mesh, RenderingManager* api) const override {
+			setParameters();
+			mesh->bindAndDraw(api, this);
 		}
 
 		void setBool(const std::string& name, bool value) { setOpenglBool(name, value); }
@@ -101,6 +138,9 @@ namespace pge {
 		void setMat4(const std::string& name, glm::mat4& value) { setOpenglMat4(name, value); }
 		void setMat4s(const std::string& name, glm::mat4* value, int count) { setOpenglMat4s(name, value, count); }
 
+
+		void setTexture(const std::string& name, Texture* texture) override { setOpenglTexture(name, dynamic_cast<OpenglTexture*>(texture)); }
+		void setTexture(int binding, Texture* texture) override { setOpenglTexture(binding, (OpenglTexture*)texture); }
 
 		glm::vec4 getVec4(const std::string& name) const override { return getOpenglVec4(name); }
 		glm::mat4 getMat4(const std::string& name) const override { return getOpenglMat4(name); }

@@ -22,7 +22,7 @@ namespace pge {
 			glBindVertexArray(VAO);
 		}
 
-		void draw(RenderingManager* api, RenderShader* shader) const override {
+		void draw(RenderingManager* api, const RenderShader* shader) const override {
 			glDrawArrays(shader->getParameters().topology.getOpengl(), 0, count);
 		}
 

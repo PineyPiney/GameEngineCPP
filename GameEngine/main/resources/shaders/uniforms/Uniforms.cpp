@@ -103,18 +103,33 @@ void pge::Uniforms::setMat4Uniform(const char* name, std::function<const glm::ma
 //    setv<pge::Mat4sUniform, glm::mat4>(name, getter);
 //}
 
-//template<typename E>
-void pge::Uniforms::set(const char* name, std::function<const void*()> getter) {
-    Uniform* uniform = operator[](name);
-    if(uniform) uniform->getter = [getter](Renderer*) { return getter(); };
-}
-
-void pge::Uniforms::set(const char* name, std::function<const void*(Renderer*)> getter) {
-    Uniform* uniform = operator[](name);
-    if (uniform) uniform->getter = getter;
-}
-
-template<typename U, typename E>
-void pge::Uniforms::setv(const char* name, std::function<E* (int*)> getter) {
-
+void pge::Uniforms::parseUniform(const std::string& name, const std::string& type, std::vector<Uniform>& dst) {
+	if (name.find('[') != std::string::npos && name.find(']') != std::string::npos) {
+		auto newName = name.substr(0, name.find('['));
+		// if(type == "bool") a[i] = pge::BoolsUniform(name);
+		// else if (type == "int") a[i] = pge::IntsUniform(name);
+		// else if (type == "uint") a[i] = pge::UIntsUniform(name);
+		// else if (type == "float") a[i] = pge::FloatsUniform(name);
+		// else if (type == "vec2") a[i] = pge::Vec2sUniform(name);
+		// else if (type == "vec3") a[i] = pge::Vec3sUniform(name);
+		// else if (type == "vec4") a[i] = pge::Vec4sUniform(name);
+		// else if (type == "vec2i") a[i] = pge::Vec2isUniform(name);
+		// else if (type == "vec3i") a[i] = pge::Vec3isUniform(name);
+		// else if (type == "vec4i") a[i] = pge::Vec4isUniform(name);
+		// else if (type == "mat4") a[i] = pge::Mat4sUniform(name);
+	}
+	else {
+		// if (type == "bool") a[i] = pge::BoolUniform(name);
+		// else if (type == "int") a[i] = pge::IntUniform(name);
+		if (type == "sampler2D" || type == "image2D") dst.push_back(pge::TextureUniform(name));
+		// else if (type == "uint") a[i] = pge::UIntUniform(name);
+		// else if (type == "float") a[i] = pge::FloatUniform(name);
+		// else if (type == "vec2") a[i] = pge::Vec2Uniform(name);
+		// else if (type == "vec3") a[i] = pge::Vec3Uniform(name);
+		else if (type == "vec4") dst.push_back(pge::Vec4Uniform(name));
+		// else if (type == "vec2i") a[i] = pge::Vec2iUniform(name);
+		// else if (type == "vec3i") a[i] = pge::Vec3iUniform(name);
+		// else if (type == "vec4i") a[i] = pge::Vec4iUniform(name);
+		else if (type == "mat4") dst.push_back(pge::Mat4Uniform(name));
+	}
 }

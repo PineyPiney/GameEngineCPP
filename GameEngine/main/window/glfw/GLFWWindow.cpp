@@ -10,11 +10,11 @@
 
 
 pge::GLFWWindow::GLFWWindow(const char* title, int width, int height, bool fullScreen, bool vSync, std::vector<std::function<Input* (Window*)>> inputsFuncs, std::map<int, int> hints): m_title(title) {
-    this->setVSync(vSync);
     this->windowHandle = createWindow(title, width, height, fullScreen, hints);
+    this->setVSync(vSync);
     glfwSetWindowUserPointer(windowHandle, this);
 
-    for (auto func : inputsFuncs) {
+    for (auto& func : inputsFuncs) {
         inputs.addInput(func(this));
     }
 
@@ -362,6 +362,7 @@ GLFWwindow* pge::GLFWWindow::createWindow(const char* title, int width, int heig
         GameEngineLogger::error("Failed to create the GLFW window");
         glfwTerminate();
     }
+    else glfwMakeContextCurrent(windowHandle);
 
     // glad: load all OpenGL function pointers
     // ---------------------------------------

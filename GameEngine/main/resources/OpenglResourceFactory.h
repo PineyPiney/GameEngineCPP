@@ -7,6 +7,7 @@
 #include "shaders/opengl/OpenglRenderShader.h"
 #include "shaders/opengl/OpenglShaderModule.h"
 #include "shaders/opengl/OpenglShaderParser.h"
+#include "textures/opengl/OpenglTexture2D.h"
 
 #include "../rendering/meshes/opengl/OpenglArrayMesh.h"
 #include "../rendering/meshes/opengl/OpenglIndexedMesh.h"
@@ -18,6 +19,19 @@ namespace pge {
 	class OpenglResourceFactory : public ResourceFactory {
 	public:
 
+		static inline GLuint createTexture(const TextureParameters& params) {
+			GLuint ptr;
+			glGenTextures(1, &ptr);
+			glBindTexture(params.target, ptr);
+			OpenglTexture::setParameters(params);
+
+			return ptr;
+		}
+
+		static inline void writeTexture2D(void* data, int width, int height, const TextureFormat& dataFormat) {
+			glTexImage2D(GL_TEXTURE_2D, 0, dataFormat.opengl, width, height, 0, dataFormat.openglLayout, dataFormat.pixelType.opengl, data);
+			glGenerateMipmap(GL_TEXTURE_2D);
+		}
 
 		ShaderModule* createShaderModule(const std::string& name, const ShaderStage& stage) override;
 		
@@ -29,6 +43,11 @@ namespace pge {
 			return new OpenglRenderShader(id, (OpenglShaderModule*) vertex, (OpenglShaderModule*) fragment, (const std::vector<OpenglShaderModule*>&) stages, parameters);
 		}
 
+		Texture2D* createTexture2D(const ResourceKey& id, int width, int height, const TextureFormat& format, void* data, const TextureParameters& parameters) override {
+			GLuint ptr = createTexture(parameters);
+			writeTexture2D(data, width, height, format);
+			return new OpenglTexture2D(id, ptr, parameters.target, 0);
+		}
 
 		void updateShaderModule(ShaderModule* module, const std::string& code) override;
 		void updateRenderShader(RenderShader* shader) override;

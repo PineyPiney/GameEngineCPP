@@ -38,9 +38,14 @@ namespace pgeutil {
 		return string.ends_with(suffix) ? string.substr(0, string.size() - suffix.size()) : string;
 	}
 
+	static std::string substringBeforeLast(const std::string& string, char c) {
+		auto i = std::find(string.rbegin(), string.rend(), c);
+		return i == string.rend() ? string : string.substr(0, i.base() - 1 - string.begin());
+	}
+
 	static std::string substringAfterLast(const std::string& string, char c) {
-		auto i = std::find(string.end(), string.begin(), c);
-		return i == string.end() ? string : string.substr(0, i - string.begin());
+		auto i = std::find(string.rbegin(), string.rend(), c);
+		return i == string.rend() ? string : std::string(&*i.base());
 	}
 
 	static auto isWhitespace = [](unsigned char ch) {
@@ -78,9 +83,20 @@ namespace pgeutil {
 		return str.substr(firstNotWhitespace - first, lastNotWhitespace.base()  - firstNotWhitespace);
 	}
 
-	static void splitAndTrim(const std::string& str, std::vector<std::string>& dst, const std::regex& regex, charPred trimPred = notWhitespace) {
+	static void splitAndTrim(const std::string& str, std::vector<std::string>& dst, char c, charPred trimPred = notWhitespace) {
+		auto start = 0;
+		while (int i = str.find(c, start) != std::string::npos) {
+			std::string part = str.substr(start, i - start);
+			start = i + 1;
+			trim(part, trimPred);
+			if (!part.empty()) dst.push_back(part);
+		}
+		std::string last = dst.empty() ? str : str.substr(start);
+		trim(last, trimPred);
+		if (!last.empty()) dst.push_back(last);
+	}
 
-		std::stringstream stream(str);
+	static void splitAndTrim(const std::string& str, std::vector<std::string>& dst, const std::regex& regex, charPred trimPred = notWhitespace) {
 		auto start = str.begin();
 		std::smatch match;
 		while (std::regex_search(start, str.end(), match, regex)) {
@@ -92,7 +108,6 @@ namespace pgeutil {
 		std::string last = dst.empty() ? str : match.suffix();
 		trim(last, trimPred);
 		if (!last.empty()) dst.push_back(last);
-
 	}
 
 	static std::regex whitespaceRegex("\\s+");

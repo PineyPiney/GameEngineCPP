@@ -1,0 +1,16 @@
+#pragma once
+
+#include<glad/glad.h>
+#include <vulkan/vulkan_core.h>
+
+#include "TextureFilter.h"
+
+namespace pge {
+	const TextureFilter TextureFilter::LINEAR("LINEAR", GL_LINEAR, VK_FILTER_LINEAR, -1);
+	const TextureFilter TextureFilter::NEAREST("NEAREST", GL_NEAREST, VK_FILTER_NEAREST, -1);
+	const TextureFilter TextureFilter::LINEAR_LINEAR("LINEAR_LINEAR", GL_LINEAR_MIPMAP_LINEAR, VK_FILTER_LINEAR, VK_SAMPLER_MIPMAP_MODE_LINEAR);
+	const TextureFilter TextureFilter::NEAREST_LINEAR("NEAREST_LINEAR", GL_NEAREST_MIPMAP_LINEAR, VK_FILTER_NEAREST, VK_SAMPLER_MIPMAP_MODE_LINEAR);
+	const TextureFilter TextureFilter::LINEAR_NEAREST("LINEAR_NEAREST", GL_LINEAR_MIPMAP_NEAREST, VK_FILTER_LINEAR, VK_SAMPLER_MIPMAP_MODE_NEAREST);
+	const TextureFilter TextureFilter::NEAREST_NEAREST("NEAREST_NEAREST", GL_NEAREST_MIPMAP_NEAREST, VK_FILTER_NEAREST, VK_SAMPLER_MIPMAP_MODE_NEAREST);
+	const TextureFilter* TextureFilter::all[6] = { &LINEAR, &NEAREST, &LINEAR_LINEAR, &NEAREST_LINEAR, &LINEAR_NEAREST, &NEAREST_NEAREST };
+}

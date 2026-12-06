@@ -35,7 +35,6 @@
     <ClCompile Include="main\rendering\cameras\Camera.cpp" />
     <ClCompile Include="main\rendering\cameras\OrthographicCamera.cpp" />
     <ClCompile Include="main\rendering\cameras\PerspectiveCamera.cpp" />
-    <ClCompile Include="main\rendering\Framebuffer.cpp" />
     <ClCompile Include="main\rendering\GameRenderer.cpp" />
     <ClCompile Include="main\rendering\meshes\Mesh.cpp" />
     <ClCompile Include="main\rendering\meshes\VertexAttribute.cpp" />
@@ -49,12 +48,20 @@
     <ClCompile Include="main\resources\shaders\opengl\OpenglShader.cpp" />
     <ClCompile Include="main\resources\shaders\opengl\OpenglShaderParser.cpp" />
     <ClCompile Include="main\resources\shaders\parameters\InputTopology.cpp" />
+    <ClCompile Include="main\resources\shaders\parameters\PolygonMode.cpp" />
+    <ClCompile Include="main\resources\shaders\parameters\CullMode.cpp" />
+    <ClCompile Include="main\resources\shaders\parameters\CompareOp.cpp" />
+    <ClCompile Include="main\resources\shaders\parameters\BlendOp.cpp" />
+    <ClCompile Include="main\resources\shaders\parameters\BlendFactor.cpp" />
     <ClCompile Include="main\resources\shaders\RenderShader.cpp" />
     <ClCompile Include="main\resources\shaders\ShaderLoader.cpp" />
     <ClCompile Include="main\resources\shaders\ShaderStage.cpp" />
     <ClCompile Include="main\resources\shaders\SubShader.cpp" />
     <ClCompile Include="main\resources\shaders\uniforms\Uniforms.cpp" />
     <ClCompile Include="main\resources\textures\ChannelFormat.cpp" />
+    <ClCompile Include="main\resources\textures\parameters\TextureFilter.cpp" />
+    <ClCompile Include="main\resources\textures\parameters\TextureWrap.cpp" />
+    <ClCompile Include="main\resources\textures\Texture2D.cpp" />
     <ClCompile Include="main\resources\textures\TextureFormat.cpp" />
     <ClCompile Include="main\Source.cpp" />
     <ClCompile Include="main\test\Test.cpp" />
@@ -75,7 +82,6 @@
     <ClCompile Include="main\util\input\knm\GLFWMouseInput.cpp" />
     <ClCompile Include="main\util\input\knm\KeyboardInput.cpp" />
     <ClCompile Include="main\util\input\knm\MouseInput.cpp" />
-    <ClCompile Include="main\util\Logger.cpp" />
     <ClCompile Include="main\util\maths\glm__maths.cpp" />
     <ClCompile Include="main\util\maths\maths.cpp" />
     <ClCompile Include="main\util\maths\shapes\Rect2D.cpp" />
@@ -92,6 +98,7 @@
     <ClCompile Include="main\window\WindowedGameEngine.cpp" />
     <ClCompile Include="main\window\WindowGameLogic.cpp" />
     <ClCompile Include="main\window\WindowProperties.cpp" />
+    <ClCompile Include="main\resources\textures\TextureLoader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="main\GraphicsApi.h" />
@@ -101,6 +108,7 @@
     <ClInclude Include="main\objects\components\rendering\ColourRendererComponent.h" />
     <ClInclude Include="main\objects\components\rendering\RenderedComponent.h" />
     <ClInclude Include="main\objects\components\rendering\ShaderRenderedComponent.h" />
+    <ClInclude Include="main\objects\components\rendering\TextureComponent.h" />
     <ClInclude Include="main\objects\components\TransformComponent.h" />
     <ClInclude Include="main\objects\Deletable.h" />
     <ClInclude Include="main\objects\GameObject.h" />
@@ -127,6 +135,7 @@
     <ClInclude Include="main\rendering\meshes\opengl\OpenglVertexBuffer.h" />
     <ClInclude Include="main\rendering\meshes\VertexAttribute.h" />
     <ClInclude Include="main\rendering\meshes\VertexBuffer.h" />
+    <ClInclude Include="main\rendering\opengl\OpenglCDSFramebuffer.h" />
     <ClInclude Include="main\rendering\opengl\OpenglFramebuffer.h" />
     <ClInclude Include="main\rendering\opengl\OpenglPresentingManager.h" />
     <ClInclude Include="main\rendering\opengl\OpenglRenderingManager.h" />
@@ -152,8 +161,14 @@
     <ClInclude Include="main\resources\shaders\opengl\OpenglShader.h" />
     <ClInclude Include="main\resources\shaders\opengl\OpenglShaderModule.h" />
     <ClInclude Include="main\resources\shaders\opengl\OpenglShaderParser.h" />
+    <ClInclude Include="main\resources\shaders\parameters\Blending.h" />
     <ClInclude Include="main\resources\shaders\parameters\InputTopology.h" />
     <ClInclude Include="main\resources\shaders\parameters\RenderShaderParameters.h" />
+    <ClInclude Include="main\resources\shaders\parameters\PolygonMode.h" />
+    <ClInclude Include="main\resources\shaders\parameters\CullMode.h" />
+    <ClInclude Include="main\resources\shaders\parameters\CompareOp.h" />
+    <ClInclude Include="main\resources\shaders\parameters\BlendOp.h" />
+    <ClInclude Include="main\resources\shaders\parameters\BlendFactor.h" />
     <ClInclude Include="main\resources\shaders\RenderShader.h" />
     <ClInclude Include="main\resources\shaders\Shader.h" />
     <ClInclude Include="main\resources\shaders\ShaderLoader.h" />
@@ -163,13 +178,22 @@
     <ClInclude Include="main\resources\shaders\ShadUn.h" />
     <ClInclude Include="main\resources\shaders\SubShader.h" />
     <ClInclude Include="main\resources\shaders\uniforms\Mat4Uniform.h" />
+    <ClInclude Include="main\resources\shaders\uniforms\TextureUniform.h" />
     <ClInclude Include="main\resources\shaders\uniforms\Uniform.h" />
     <ClInclude Include="main\resources\shaders\uniforms\UniformInclude.h" />
     <ClInclude Include="main\resources\shaders\uniforms\Uniforms.h" />
     <ClInclude Include="main\resources\shaders\uniforms\Vec4Uniform.h" />
     <ClInclude Include="main\resources\Source.h" />
     <ClInclude Include="main\resources\textures\ChannelFormat.h" />
+    <ClInclude Include="main\resources\textures\opengl\OpenglTexture2D.h" />
+    <ClInclude Include="main\resources\textures\opengl\OpenglTexture.h" />
+    <ClInclude Include="main\resources\textures\parameters\TextureFilter.h" />
+    <ClInclude Include="main\resources\textures\parameters\TextureWrap.h" />
+    <ClInclude Include="main\resources\textures\parameters\TextureParameters.h" />
+    <ClInclude Include="main\resources\textures\Texture.h" />
+    <ClInclude Include="main\resources\textures\Texture2D.h" />
     <ClInclude Include="main\resources\textures\TextureFormat.h" />
+    <ClInclude Include="main\resources\textures\TextureLoader.h" />
     <ClInclude Include="main\test\Test.h" />
     <ClInclude Include="main\test\test2D\Game2D.h" />
     <ClInclude Include="main\test\TestEngine.h" />
@@ -223,8 +247,21 @@
     <ClInclude Include="main\window\WindowProperties.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="resources\shaders\fragment\frame_buffer.fs" />
-    <None Include="resources\shaders\vertex\frame_buffer.vs" />
+    <None Include="resources\shaders\fragment\framebuffer.fs" />
+    <None Include="resources\shaders\vertex\framebuffer.vs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="resources\textures\editor\arrow.png" />
+    <Image Include="resources\textures\editor\box.png" />
+    <Image Include="resources\textures\editor\editor ui.png" />
+    <Image Include="resources\textures\editor\folders.png" />
+    <Image Include="resources\textures\editor\icons.png" />
+    <Image Include="resources\textures\editor\rotate_ne.png" />
+    <Image Include="resources\textures\editor\rotate_nw.png" />
+    <Image Include="resources\textures\editor\rotate_se.png" />
+    <Image Include="resources\textures\editor\rotate_sw.png" />
+    <Image Include="resources\textures\editor\scroll_bar.png" />
+    <Image Include="resources\textures\editor\up_arrow.png" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>

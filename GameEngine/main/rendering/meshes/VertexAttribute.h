@@ -22,9 +22,9 @@ namespace pge {
 
 		VertexAttribute(const std::string& name, Parent& parent, const TextureFormat& format) : name(name), parent(parent), format(format) {}
 
-		int getType() const { return format.getPixelType().getOpengl(); }
-		int getBytes() const { return format.getPixelSize(); }
-		int getSize() const { return getBytes() / format.getPixelType().getBytes(); }
+		int getType() const { return format.pixelType.opengl; }
+		int getBytes() const { return format.pixelSize; }
+		int getSize() const { return format.pixelSize / format.pixelType.bytes; }
 
 		static VertexAttribute POSITION;
 		static VertexAttribute POSITION2D;

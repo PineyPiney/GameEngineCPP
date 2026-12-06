@@ -15,12 +15,13 @@ namespace pge {
 	public:
 
 		InputTopology(const InputTopology& other) = delete;
+		void operator=(InputTopology& other) = delete;
+		bool operator==(const InputTopology& other) const { return this == &other; }
 
 		const std::string& getName() const { return name; }
 		int getOpengl() const override { return opengl; }
 		int getVulkan() const override { return vulkan; }
 
-		bool operator=(const InputTopology& other) const { return this == &other; }
 
 		static const InputTopology POINTS;
 		static const InputTopology LINES;

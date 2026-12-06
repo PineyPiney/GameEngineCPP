@@ -37,7 +37,7 @@ namespace pge {
 		std::istream* getStream(const std::string& name) override {
 			std::string path = file + s + name;
 			try {
-				std::ifstream* stream = new std::ifstream { path };
+				std::ifstream* stream = new std::ifstream(path, std::ios_base::binary);
 				return stream;
 			}
 			catch (std::ifstream::failure&) {

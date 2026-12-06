@@ -5,8 +5,7 @@
 
 #include "OpenglShader.h"
 #include "../ShaderLoader.h"
-#include "../uniforms/Uniform.h"
-#include "../uniforms/UniformInclude.h"
+#include "../uniforms/Uniforms.h"
 #include "../../../util/maths/maths.h"
 #include "../../../util/RandomHelper.h"
 
@@ -197,34 +196,7 @@ pge::Uniforms pge::OpenglShader::compileOpenglUniforms(const std::vector<const S
 	std::vector<Uniform> list = {};
 	for (auto module : modules) {
 		for (auto& [name, type] : module->getUniforms()) {
-			auto strnm = std::string(name);
-			if (strnm.find('[') != std::string::npos && strnm.find(']') != std::string::npos) {
-				auto newName = strnm.substr(0, strnm.find('['));
-				// if(type == "bool") a[i] = pge::BoolsUniform(name);
-				// else if (type == "int") a[i] = pge::IntsUniform(name);
-				// else if (type == "uint") a[i] = pge::UIntsUniform(name);
-				// else if (type == "float") a[i] = pge::FloatsUniform(name);
-				// else if (type == "vec2") a[i] = pge::Vec2sUniform(name);
-				// else if (type == "vec3") a[i] = pge::Vec3sUniform(name);
-				// else if (type == "vec4") a[i] = pge::Vec4sUniform(name);
-				// else if (type == "vec2i") a[i] = pge::Vec2isUniform(name);
-				// else if (type == "vec3i") a[i] = pge::Vec3isUniform(name);
-				// else if (type == "vec4i") a[i] = pge::Vec4isUniform(name);
-				// else if (type == "mat4") a[i] = pge::Mat4sUniform(name);
-			}
-			else {
-				// if (type == "bool") a[i] = pge::BoolUniform(name);
-				// else if (type == "int") a[i] = pge::IntUniform(name);
-				// else if (type == "uint") a[i] = pge::UIntUniform(name);
-				// else if (type == "float") a[i] = pge::FloatUniform(name);
-				// else if (type == "vec2") a[i] = pge::Vec2Uniform(name);
-				// else if (type == "vec3") a[i] = pge::Vec3Uniform(name);
-				if (type == "vec4") list.push_back(pge::Vec4Uniform(name));
-				// else if (type == "vec2i") a[i] = pge::Vec2iUniform(name);
-				// else if (type == "vec3i") a[i] = pge::Vec3iUniform(name);
-				// else if (type == "vec4i") a[i] = pge::Vec4iUniform(name);
-				else if (type == "mat4") list.push_back(pge::Mat4Uniform(name));
-			}
+			if (std::find_if(list.begin(), list.end(), [name](const Uniform& uniform) { return name == uniform.name; }) == list.end()) Uniforms::parseUniform(name, type, list);
 		}
 	}
 

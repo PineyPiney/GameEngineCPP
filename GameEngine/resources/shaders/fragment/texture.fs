@@ -3,12 +3,14 @@
 
 in vec2 texCoords;
 
-uniform sampler2D ourTexture;
+uniform sampler2D tex;
 
 out vec4 FragColour;
 
 void main(){
-	vec4 colour = texture(ourTexture, texCoords);
+	ivec2 size = textureSize(tex, 0);
+	vec4 colour = texture(tex, texCoords);
 	if(colour.a == 0) discard;
+	//FragColour = vec4(size.x - 1.0, 1.0, 0.0, 1.0);
 	FragColour = colour;
 }

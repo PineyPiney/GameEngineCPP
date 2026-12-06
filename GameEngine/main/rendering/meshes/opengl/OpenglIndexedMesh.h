@@ -29,7 +29,7 @@ namespace pge {
 			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
 		}
 
-		void draw(RenderingManager* api, RenderShader* shader) const override {
+		void draw(RenderingManager* api, const RenderShader* shader) const override {
 			glDrawElements(shader->getParameters().topology.getOpengl(), count, GL_UNSIGNED_INT, (void*)0);
 		}
 

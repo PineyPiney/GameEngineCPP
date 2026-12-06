@@ -22,6 +22,10 @@ namespace pge {
 			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ((OpenglIndexedMesh*)mesh)->getEBO());
 		}
 
+		void bindFramebuffer(Framebuffer* framebuffer, const Viewport& viewport, const glm::vec4& colour = glm::vec4(0.0f), float depth = 0.0f, int stencil = 0) override {
+			opengl_bindFramebuffer(dynamic_cast<OpenglFramebuffer*>(framebuffer), viewport, colour, depth, stencil);
+		}
+		void endFramebuffer(Framebuffer* framebuffer) override { glBindFramebuffer(GL_FRAMEBUFFER, 0); }
 
 		void draw(int count, InputTopology& drawMode, int firstVertex) override {
 			glDrawArrays(drawMode.getOpengl(), firstVertex, count);
@@ -32,6 +36,10 @@ namespace pge {
 		}
 
 		void updateGui(glm::mat4& mat, float aspectRatio) { opengl_updateGui(mat, aspectRatio); }
+
+		Framebuffer* createFramebuffer(int width, int height, const TextureFormat& colourFormat, const TextureFormat& depthFormat) override {
+			return opengl_createFramebuffer(width, height, colourFormat, depthFormat);
+		}
 
 		void del() override {
 
